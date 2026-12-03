@@ -28,6 +28,27 @@ public class TurretSubsystem extends Subsystem {
     private static final double MIN_ANGLE = Math.toRadians(MIN_ANGLE_DEG);
     private static final double MAX_ANGLE = Math.toRadians(MAX_ANGLE_DEG);
     private static final double TICKS_PER_REV = 1860.0;
+    private static final double MAX_FLYWHEEL_RPM = 3000.0;
+
+    private static class ShootParam {
+        final double distance;
+        final double rpm;
+        final double hood;
+
+        ShootParam(double distance, double rpm, double hood) {
+            this.distance = distance;
+            this.rpm = rpm;
+            this.hood = hood;
+        }
+    }
+
+    private static final ShootParam[] SHOOT_TABLE = {
+            new ShootParam(24, 1200, 0.47),
+            new ShootParam(36, 1400, 0.48),
+            new ShootParam(48, 1600, 0.50),
+            new ShootParam(60, 1800, 0.52),
+            new ShootParam(72, 2000, 0.54)
+    };
 
     private double speed = 0.0;
     private double rotationSpeed = 0.0;
@@ -103,6 +124,11 @@ public class TurretSubsystem extends Subsystem {
 
         double dx = World.getTargetX(robotY) - robotX;
         double dy = World.getTargetY(robotY) - robotY;
+        double distance = Math.hypot(dx, dy);
+
+        ShootParam params = getShootParams(distance);
+        setHoodPosition(params.hood);
+        hoodServo.setPosition(hoodPosition);
 
         double angleToTarget = Math.atan2(dy, dx);
         desiredAngle = angleToTarget - robotHeading;
@@ -120,6 +146,36 @@ public class TurretSubsystem extends Subsystem {
     public void resetAutoAim() {
         rotationPID.reset();
         rotationSpeed = 0;
+    }
+
+    public ShootParam getShootParams(double distance) {
+        if (distance <= SHOOT_TABLE[0].distance) {
+            return SHOOT_TABLE[0];
+        }
+        int last = SHOOT_TABLE.length - 1;
+        if (distance >= SHOOT_TABLE[last].distance) {
+            return SHOOT_TABLE[last];
+        }
+        for (int i = 0; i < last; i++) {
+            ShootParam a = SHOOT_TABLE[i];
+            ShootParam b = SHOOT_TABLE[i + 1];
+            if (distance >= a.distance && distance <= b.distance) {
+                double t = (distance - a.distance) / (b.distance - a.distance);
+                return new ShootParam(
+                        distance,
+                        a.rpm + t * (b.rpm - a.rpm),
+                        a.hood + t * (b.hood - a.hood)
+                );
+            }
+        }
+        return SHOOT_TABLE[last];
+    }
+
+    public void applyShootSpeed(double robotX, double robotY) {
+        double dx = World.getTargetX(robotY) - robotX;
+        double dy = World.getTargetY(robotY) - robotY;
+        ShootParam params = getShootParams(Math.hypot(dx, dy));
+        setSpeed(params.rpm / MAX_FLYWHEEL_RPM);
     }
 
     public double getTurretAngle() {
