@@ -1,5 +1,12 @@
+/*
+ * Modificări:
+ * - Adăugat `PanelsTelemetry.INSTANCE.getTelemetry().update(telemetry)` în `loop()`.
+ * - De ce: Telemetria să fie trimisă automat și către dashboard-ul web Panels, nu doar pe Driver Station.
+ * - Înainte vs Acum: Înainte actualiza doar `telemetry`; acum actualizează atât Driver Station, cât și Panels.
+ */
 package org.firstinspires.ftc.teamcode.OpModes;
 
+import com.bylazar.telemetry.PanelsTelemetry;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.Robot.Robot;
@@ -44,6 +51,7 @@ public abstract  class CustomOpMode extends OpMode {
         gm2.update();
 
         telemetry.update();
+        PanelsTelemetry.INSTANCE.getTelemetry().update(telemetry);
     }
 
     @Override

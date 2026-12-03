@@ -1,4 +1,12 @@
+/*
+ * Modificări:
+ * - Adăugat `StartPosition` (CLOSE/FAR), `@Option` pe `ALLIANCE` și `START_POSITION`, plus `ROBOT_LENGTH` și `ROBOT_WIDTH`.
+ * - De ce: Să poată fi configurate alianța și poziția de start din `ConfigMode`, iar dimensiunile robotului să fie centralizate.
+ * - Înainte vs Acum: Înainte `ALLIANCE` nu avea `@Option` și nu exista `START_POSITION`; acum ambele apar în meniul `Robot Config` și sunt folosite de `World` și `LeaveAndParkAuto`.
+ */
 package org.firstinspires.ftc.teamcode.Util;
+
+import org.firstinspires.ftc.teamcode.Util.Config.Option;
 
 public final class RobotConfig {
     private RobotConfig() {}
@@ -6,6 +14,11 @@ public final class RobotConfig {
     public enum Alliance {
         RED,
         BLUE
+    }
+
+    public enum StartPosition {
+        CLOSE,
+        FAR
     }
 
     public enum SoftwareType {
@@ -16,7 +29,13 @@ public final class RobotConfig {
 
     public static final int TEAM_NUMBER = 25145;
     public static final String TEAM_NAME = "ILC Robotix";
+
+    public static final double ROBOT_LENGTH = 17.1735;
+    public static final double ROBOT_WIDTH = 16.85;
+    @Option
     public static Alliance ALLIANCE = Alliance.BLUE;
+    @Option
+    public static StartPosition START_POSITION = StartPosition.CLOSE;
 
     public static final String SOFTWARE_VERSION = "0.1.0";
     public static SoftwareType SOFTWARE_TYPE = SoftwareType.DEBUG;

@@ -1,3 +1,9 @@
+/*
+ * Modificări:
+ * - Adăugat `wasOnTarget` și `gamepad1.rumble(150)` când `autoAim` are eroarea sub `2.0°`.
+ * - De ce: Driverul să primească feedback tactil când turela e pe țintă, fără să se uite la telefon.
+ * - Înainte vs Acum: Înainte nu exista feedback pe gamepad; acum vibrează scurt o singură dată la intrarea pe țintă.
+ */
 package org.firstinspires.ftc.teamcode.OpModes;
 
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -12,6 +18,7 @@ public class MainTeleOp extends CustomOpMode {
     boolean testingMode = false;
     boolean slowMode = false;
     boolean autoAim = false;
+    boolean wasOnTarget = false;
 
     @Override
     public void onLoop() {
@@ -67,12 +74,20 @@ public class MainTeleOp extends CustomOpMode {
                 autoAim ? "AUTO" : "MANUAL"
         );
         if (autoAim) {
+            boolean onTarget = Math.abs(Math.toDegrees(robot.turret.angleError)) < 2.0;
+            if (onTarget && !wasOnTarget) {
+                gamepad1.rumble(150);
+            }
+            wasOnTarget = onTarget;
+
             logger.debug(
                     "AutoAim: Desired=%.2f° | Actual=%.2f° | Error=%.2f°",
                     Math.toDegrees(robot.turret.desiredAngle),
                     robot.turret.getTurretAngleDeg(),
                     Math.toDegrees(robot.turret.angleError)
             );
+        } else {
+            wasOnTarget = false;
         }
 
         if (gm2.isJustDown(GamepadInput.LeftTrigger)) {

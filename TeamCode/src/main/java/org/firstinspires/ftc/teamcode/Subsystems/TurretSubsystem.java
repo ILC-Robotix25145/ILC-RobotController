@@ -1,3 +1,9 @@
+/*
+ * Modificări:
+ * - În `autoAim(...)`, `World.getTargetX()` / `getTargetY()` au fost înlocuite cu `World.getTargetX(robotY)` / `getTargetY(robotY)`.
+ * - De ce: Turela să se orienteze către cel mai apropiat target al alianței proprii în funcție de poziția robotului.
+ * - Înainte vs Acum: Înainte țintea un singur punct fix; acum alege automat hive-ul mai apropiat.
+ */
 package org.firstinspires.ftc.teamcode.Subsystems;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -95,8 +101,8 @@ public class TurretSubsystem extends Subsystem {
         if (!isAvailable())
             return;
 
-        double dx = World.getTargetX() - robotX;
-        double dy = World.getTargetY() - robotY;
+        double dx = World.getTargetX(robotY) - robotX;
+        double dy = World.getTargetY(robotY) - robotY;
 
         double angleToTarget = Math.atan2(dy, dx);
         desiredAngle = angleToTarget - robotHeading;
