@@ -11,15 +11,15 @@ import org.firstinspires.ftc.teamcode.Util.RobotConfig;
 @Configurable
 public class ChassisSubsystem extends Subsystem {
     public static double STRAFE_MULTIPLIER = 1.0;
-    public static double DEADZONE = 0.05;
+    public static double DEADZONE = 0.08;
     public static double ROTATION_SCALE = 0.4;
     public static final double DRIVE_EXPONENT = 2.0;
     public static final double ROTATION_EXPONENT = 2.0;
 
     public static double BRAKE_POWER = 0.8;
-    public static double BRAKE_TIME = 0.3;
+    public static double BRAKE_TIME = 0.4;
     public static double BRAKE_MIN_VELOCITY = 30;
-    public static double BRAKE_KP = 0.0006;
+    public static double BRAKE_KP = 0.001;
 
     private final DcMotor frontLeft;
     private final DcMotor backLeft;
