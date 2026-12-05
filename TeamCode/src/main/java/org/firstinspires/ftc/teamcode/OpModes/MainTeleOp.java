@@ -14,6 +14,9 @@ public class MainTeleOp extends CustomOpMode {
     enum DriveMode { ROBOT_CENTRIC, FIELD_CENTRIC }
     DriveMode driveMode = DriveMode.ROBOT_CENTRIC;
     double headingOffset = 0.0;
+    boolean hasTargetHeading = false;
+    double targetHeading = 0.0;
+    private static final double HEADING_HOLD_KP = 1.2;
 
     enum AimMode { MANUAL, AUTO_AIM, AUTO_SHOOT }
     AimMode aimMode = AimMode.MANUAL;
@@ -37,6 +40,23 @@ public class MainTeleOp extends CustomOpMode {
         double inputX = gm1.getStickPos(GamepadInput.LeftStickX);
         double inputRotation = gm1.getStickPos(GamepadInput.RightStickX);
         double speed = slow ? 0.3 : 1.0;
+
+        if (robot.pinpoint.isAvailable()) {
+            boolean translating = Math.abs(inputY) > 0.05 || Math.abs(inputX) > 0.05;
+            boolean rotating = Math.abs(inputRotation) > 0.05;
+            if (rotating || !translating) {
+                hasTargetHeading = false;
+            } else {
+                double currentHeading = robot.pinpoint.getHeading();
+                if (!hasTargetHeading) {
+                    targetHeading = currentHeading;
+                    hasTargetHeading = true;
+                }
+                double diff = targetHeading - currentHeading;
+                double headingError = Math.atan2(Math.sin(diff), Math.cos(diff));
+                inputRotation = Math.max(-0.5, Math.min(0.5, -headingError * HEADING_HOLD_KP));
+            }
+        }
         switch (driveMode) {
             case FIELD_CENTRIC:
                 robot.chassis.driveFieldCentric(
