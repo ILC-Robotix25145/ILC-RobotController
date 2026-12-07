@@ -29,15 +29,15 @@ public class MainTeleOp extends CustomOpMode {
     @Override
     protected void onLoop() {
         // Chassis
-        if (gm1.isJustDown(GamepadInput.Guide)) {
+        if (gm1.isJustPressed(GamepadInput.Guide)) {
             if (driveMode == DriveMode.FIELD_CENTRIC) driveMode = DriveMode.ROBOT_CENTRIC;
             else driveMode = DriveMode.FIELD_CENTRIC;
         }
 
-        if (gm1.isJustDown(GamepadInput.Back))
+        if (gm1.isJustPressed(GamepadInput.Back))
             headingOffset = robot.pinpoint.getHeading();
 
-        if (gm1.isJustDown(GamepadInput.LeftStickButton))
+        if (gm1.isJustPressed(GamepadInput.LeftStickButton))
             slow = !slow;
 
         double inputY = -gm1.getStickPos(GamepadInput.LeftStickY);
@@ -173,10 +173,10 @@ public class MainTeleOp extends CustomOpMode {
                     rx,
                     ry
             );
-            if (gm2.isJustDown(GamepadInput.RightBumper)) {
+            if (gm2.isJustPressed(GamepadInput.RightBumper)) {
                 shootLookupRecorder.savePending();
             }
-            if (gm2.isJustDown(GamepadInput.LeftBumper)) {
+            if (gm2.isJustPressed(GamepadInput.LeftBumper)) {
                 shootLookupRecorder.discardPending();
             }
             shootLookupRecorder.logToPanels(logger);
@@ -184,7 +184,7 @@ public class MainTeleOp extends CustomOpMode {
 
         // Intake
         if (robot.intake.isAvailable()) {
-            if (gm1.isJustDown(GamepadInput.RightBumper))
+            if (gm1.isJustPressed(GamepadInput.RightBumper))
                 robot.intake.toggleFlowerIntake();
 
             int intakeDir = gm2.getDirectionDown(GamepadInput.Y, GamepadInput.A);

@@ -40,9 +40,9 @@ public class GamepadManagerTest extends OpMode {
 
         telemetry.addLine("--- Buttons ---");
         for (GamepadInput input : GamepadInput.values()) {
-            if (manager.isDown(input)) {
+            if (manager.isPressed(input)) {
                 telemetry.addData(input.name(), "PRESSED");
-                if (manager.isJustDown(input)) {
+                if (manager.isJustPressed(input)) {
                     telemetry.addData(input.name() + " Event", "JUST PRESSED");
                 }
             }

@@ -2,83 +2,110 @@ package org.firstinspires.ftc.teamcode.Util.Gamepad;
 
 import com.qualcomm.robotcore.hardware.Gamepad;
 
+import java.util.BitSet;
+
 public class GamepadManager {
     private final Gamepad gamepad;
-    private final Gamepad prevGamepad;
-    private static final double triggerDeadZone = 0.3;
+
+    private final BitSet currentButtons;
+    private final BitSet previousButtons;
 
     public GamepadManager(Gamepad gamepad) {
         this.gamepad = gamepad;
-        this.prevGamepad = new Gamepad();
+
+        currentButtons = new BitSet(GamepadInput.values().length);
+        previousButtons = new BitSet(GamepadInput.values().length);
     }
 
-    public boolean isDown(GamepadInput input) {
-        return checkDown(this.gamepad, input);
+    public boolean isPressed(GamepadInput input) {
+        if (!isDigital(input)) return false;
+        return currentButtons.get(input.ordinal());
     }
 
-    public double getStickPos(GamepadInput stick){
-        double value = 0;
-
-        switch (stick){
-            case LeftStickX:
-                value = gamepad.left_stick_x;
-                break;
-            case LeftStickY:
-                value = gamepad.left_stick_y;
-                break;
-            case RightStickX:
-                value = gamepad.right_stick_x;
-                break;
-            case RightStickY:
-                value = gamepad.right_stick_y;
-                break;
-            default:
-                value = 0;
-                break;
-        }
-
-        return value;
+    public boolean isJustPressed(GamepadInput input) {
+        return isPressed(input) && !wasDown(input);
     }
 
-    public double getTriggerPos(GamepadInput trigger) {
-        double value = 0;
-
-        switch (trigger) {
-            case LeftTrigger:
-                value = gamepad.left_trigger;
-                break;
-            case RightTrigger:
-                value = gamepad.right_trigger;
-                break;
-            default:
-                value = 0;
-                break;
-        }
-
-        return value;
+    public boolean isReleased(GamepadInput input) {
+        return !isPressed(input);
     }
 
-    public int getDirectionDown(GamepadInput positive, GamepadInput negative) {
-        return (isDown(positive) ? 1 : 0) - (isDown(negative) ? 1 : 0);
-    }
-
-    public int getDirectionJustDown(GamepadInput positive, GamepadInput negative) {
-        return (isJustDown(positive) ? 1 : 0) - (isJustDown(negative) ? 1 : 0);
-    }
-
-    public boolean isJustDown(GamepadInput input) {
-        return isDown(input) && !wasDown(input);
-    }
-
-    public void update() {
-        prevGamepad.copy(gamepad);
+    public boolean isJustReleased(GamepadInput input) {
+        return !isPressed(input) && wasDown(input);
     }
 
     private boolean wasDown(GamepadInput input) {
-        return checkDown(this.prevGamepad, input);
+        return isDigital(input) && previousButtons.get(input.ordinal());
     }
 
-    private static boolean checkDown(Gamepad gamepad, GamepadInput input) {
+    public int getDirectionDown(GamepadInput positive, GamepadInput negative) {
+        return (isPressed(positive) ? 1 : 0) - (isPressed(negative) ? 1 : 0);
+    }
+
+    public int getDirectionJustDown(GamepadInput positive, GamepadInput negative) {
+        return (isJustPressed(positive) ? 1 : 0) - (isJustPressed(negative) ? 1 : 0);
+    }
+
+    public double getAnalog(GamepadInput input) {
+        switch (input) {
+            case LeftTrigger:
+            case RightTrigger:
+                return getTriggerPos(input);
+
+            case LeftStickX:
+            case LeftStickY:
+            case RightStickX:
+            case RightStickY:
+                return getStickPos(input);
+
+            default:
+                return 0;
+        }
+    }
+
+    public double getTriggerPos(GamepadInput trigger) {
+        switch (trigger) {
+            case LeftTrigger:
+                return gamepad.left_trigger;
+            case RightTrigger:
+                return gamepad.right_trigger;
+            default:
+                return 0;
+        }
+    }
+
+    public double getStickPos(GamepadInput stick) {
+        switch (stick) {
+            case LeftStickX:
+                return gamepad.left_stick_x;
+            case LeftStickY:
+                return gamepad.left_stick_y;
+            case RightStickX:
+                return gamepad.right_stick_x;
+            case RightStickY:
+                return gamepad.right_stick_y;
+            default:
+                return 0;
+        }
+    }
+
+    public void update() {
+        previousButtons.clear();
+        previousButtons.or(currentButtons);
+
+        currentButtons.clear();
+        for (GamepadInput input : GamepadInput.values()) {
+            if (isDigital(input) && readButton(gamepad, input)) {
+                currentButtons.set(input.ordinal());
+            }
+        }
+    }
+
+    private static boolean isDigital(GamepadInput input) {
+        return input.ordinal() < GamepadInput.LeftStickX.ordinal();
+    }
+
+    private static boolean readButton(Gamepad gamepad, GamepadInput input) {
         switch (input) {
             case A:
                 return gamepad.a;
@@ -88,14 +115,22 @@ public class GamepadManager {
                 return gamepad.x;
             case Y:
                 return gamepad.y;
+            case Circle:
+                return gamepad.circle;
+            case Cross:
+                return gamepad.cross;
+            case Square:
+                return gamepad.square;
+            case Triangle:
+                return gamepad.triangle;
             case LeftBumper:
                 return gamepad.left_bumper;
             case RightBumper:
                 return gamepad.right_bumper;
             case LeftTrigger:
-                return gamepad.left_trigger > triggerDeadZone;
+                return gamepad.left_trigger > 0.0;
             case RightTrigger:
-                return gamepad.right_trigger > triggerDeadZone;
+                return gamepad.right_trigger > 0.0;
             case DpadUp:
                 return gamepad.dpad_up;
             case DpadDown:
@@ -109,7 +144,13 @@ public class GamepadManager {
             case Back:
                 return gamepad.back;
             case Guide:
-                return  gamepad.guide;
+                return gamepad.guide;
+            case Share:
+                return gamepad.share;
+            case Options:
+                return gamepad.options;
+            case PS:
+                return gamepad.ps;
             case LeftStickButton:
                 return gamepad.left_stick_button;
             case RightStickButton:
@@ -118,4 +159,5 @@ public class GamepadManager {
                 return false;
         }
     }
+
 }

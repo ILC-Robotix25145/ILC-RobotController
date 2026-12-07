@@ -51,21 +51,21 @@ public class ConfigMenu {
             return;
         }
 
-        boolean shouldMoveDown = gm1.isJustDown(GamepadInput.DpadDown) || gm2.isJustDown(GamepadInput.DpadDown);
-        boolean shouldMoveUp = gm1.isJustDown(GamepadInput.DpadUp) || gm2.isJustDown(GamepadInput.DpadUp);
+        boolean shouldMoveDown = gm1.isJustPressed(GamepadInput.DpadDown) || gm2.isJustPressed(GamepadInput.DpadDown);
+        boolean shouldMoveUp = gm1.isJustPressed(GamepadInput.DpadUp) || gm2.isJustPressed(GamepadInput.DpadUp);
         if (shouldMoveDown) {
             selected = (selected + 1) % count;
         } else if (shouldMoveUp) {
             selected = (selected - 1 + count) % count;
         }
 
-        boolean shouldSave = gm1.isJustDown(GamepadInput.A) || gm2.isJustDown(GamepadInput.A);
+        boolean shouldSave = gm1.isJustPressed(GamepadInput.A) || gm2.isJustPressed(GamepadInput.A);
         if (shouldSave)
             manager.saveAll();
 
         ConfigRow row = rows.get(selected);
-        boolean shouldMoveNext = gm1.isJustDown(GamepadInput.DpadRight) || gm2.isJustDown(GamepadInput.DpadRight);
-        boolean shouldMovePrev = gm1.isJustDown(GamepadInput.DpadLeft) || gm2.isJustDown(GamepadInput.DpadLeft);
+        boolean shouldMoveNext = gm1.isJustPressed(GamepadInput.DpadRight) || gm2.isJustPressed(GamepadInput.DpadRight);
+        boolean shouldMovePrev = gm1.isJustPressed(GamepadInput.DpadLeft) || gm2.isJustPressed(GamepadInput.DpadLeft);
         if (shouldMoveNext)
             row.next();
         else if (shouldMovePrev)
