@@ -10,6 +10,10 @@ import org.firstinspires.ftc.teamcode.Util.World;
 
 @TeleOp(name = "Main TeleOp")
 public class MainTeleOp extends CustomOpMode {
+    public static double TURRET_ADJUSTMENT_STEP = 0.5;
+    public static double HOOD_ADJUSTMENT_STEP = 0.01;
+    public static int RPM_ADJUSTMENT_STEP = 100;
+
     boolean slow = false;
 
     enum DriveMode { ROBOT_CENTRIC, FIELD_CENTRIC }
@@ -92,18 +96,16 @@ public class MainTeleOp extends CustomOpMode {
             }
             lastAimMode = aimMode;
 
+            double turretDir = -1 * gm2.getStickPos(GamepadInput.LeftStickX);
+            int hoodDir = gm2.getDirectionDown(GamepadInput.DpadUp, GamepadInput.DpadDown);
+            int rpmDir = gm2.getDirectionJustDown(GamepadInput.DpadRight, GamepadInput.DpadLeft);
             switch (aimMode) {
                 case MANUAL: {
                     robot.turret.resetAutoAim();
 
-                    double turretDir = -1 * gm2.getStickPos(GamepadInput.LeftStickX);
-                    robot.turret.setRotationSpeed(0.5 * turretDir);
-
-                    int hoodDir = gm2.getDirectionDown(GamepadInput.DpadUp, GamepadInput.DpadDown);
-                    robot.turret.adjustHood(0.01 * hoodDir);
-
-                    int rpmDir = gm2.getDirectionJustDown(GamepadInput.DpadRight, GamepadInput.DpadLeft);
-                    robot.turret.adjustRpm(rpmDir * 100);
+                    robot.turret.setRotationSpeed(turretDir * TURRET_ADJUSTMENT_STEP);
+                    robot.turret.adjustHood(hoodDir * HOOD_ADJUSTMENT_STEP);
+                    robot.turret.adjustRpm(rpmDir * RPM_ADJUSTMENT_STEP);
 
                     break;
                 }
@@ -113,6 +115,10 @@ public class MainTeleOp extends CustomOpMode {
                             robot.pinpoint.getY(),
                             robot.pinpoint.getHeading()
                     );
+
+                    robot.turret.adjustHood(hoodDir * HOOD_ADJUSTMENT_STEP);
+                    robot.turret.adjustRpm(rpmDir * RPM_ADJUSTMENT_STEP);
+
                     break;
                 }
                 case AUTO_SHOOT: {
