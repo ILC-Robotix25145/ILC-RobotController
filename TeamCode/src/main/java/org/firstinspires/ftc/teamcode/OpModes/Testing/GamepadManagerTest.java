@@ -5,18 +5,17 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.Utility;
 
 import org.firstinspires.ftc.teamcode.Util.Gamepad.GamepadInput;
-import org.firstinspires.ftc.teamcode.Util.Gamepad.GamepadManager;
 
-@Utility(name = "Gamepad Test")
-public class Gamepad extends OpMode {
+@Utility(name = "GamepadManager Test")
+public class GamepadManagerTest extends OpMode {
 
-    private GamepadManager gamepad1Manager;
-    private GamepadManager gamepad2Manager;
+    private org.firstinspires.ftc.teamcode.Util.Gamepad.GamepadManager gamepad1Manager;
+    private org.firstinspires.ftc.teamcode.Util.Gamepad.GamepadManager gamepad2Manager;
 
     @Override
     public void init() {
-        gamepad1Manager = new GamepadManager(gamepad1);
-        gamepad2Manager = new GamepadManager(gamepad2);
+        gamepad1Manager = new org.firstinspires.ftc.teamcode.Util.Gamepad.GamepadManager(gamepad1);
+        gamepad2Manager = new org.firstinspires.ftc.teamcode.Util.Gamepad.GamepadManager(gamepad2);
 
         telemetry.addLine("Gamepad Test Initialized");
         telemetry.update();
@@ -35,7 +34,7 @@ public class Gamepad extends OpMode {
         gamepad2Manager.update();
     }
 
-    private void displayGamepad(String name, GamepadManager manager) {
+    private void displayGamepad(String name, org.firstinspires.ftc.teamcode.Util.Gamepad.GamepadManager manager) {
 
         telemetry.addLine("========== " + name + " ==========");
 

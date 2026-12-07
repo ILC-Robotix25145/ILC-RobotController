@@ -10,16 +10,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ConfigMenu {
-
     private final Telemetry telemetry;
-    private final GamepadManager pad;
+    private final GamepadManager gm1;
+    private final GamepadManager gm2;
     private final OptionsManager manager;
     private final List<ConfigRow> rows = new ArrayList<>();
     private int selected = 0;
 
-    public ConfigMenu(Telemetry telemetry, GamepadManager pad, OptionsManager manager, List<Class<?>> configClasses) {
+    public ConfigMenu(Telemetry telemetry, GamepadManager gm1, GamepadManager gm2, OptionsManager manager, List<Class<?>> configClasses) {
         this.telemetry = telemetry;
-        this.pad = pad;
+        this.gm1 = gm1;
+        this.gm2 = gm2;
         this.manager = manager;
         manager.loadAll();
 
@@ -50,23 +51,25 @@ public class ConfigMenu {
             return;
         }
 
-        if (pad.isJustDown(GamepadInput.DpadDown)) {
+        boolean shouldMoveDown = gm1.isJustDown(GamepadInput.DpadDown) || gm2.isJustDown(GamepadInput.DpadDown);
+        boolean shouldMoveUp = gm1.isJustDown(GamepadInput.DpadUp) || gm2.isJustDown(GamepadInput.DpadUp);
+        if (shouldMoveDown) {
             selected = (selected + 1) % count;
-        }
-        if (pad.isJustDown(GamepadInput.DpadUp)) {
+        } else if (shouldMoveUp) {
             selected = (selected - 1 + count) % count;
         }
-        if (pad.isJustDown(GamepadInput.A)){
+
+        boolean shouldSave = gm1.isJustDown(GamepadInput.A) || gm2.isJustDown(GamepadInput.A);
+        if (shouldSave)
             manager.saveAll();
-        }
 
         ConfigRow row = rows.get(selected);
-        if (pad.isJustDown(GamepadInput.DpadRight)) {
+        boolean shouldMoveNext = gm1.isJustDown(GamepadInput.DpadRight) || gm2.isJustDown(GamepadInput.DpadRight);
+        boolean shouldMovePrev = gm1.isJustDown(GamepadInput.DpadLeft) || gm2.isJustDown(GamepadInput.DpadLeft);
+        if (shouldMoveNext)
             row.next();
-        }
-        if (pad.isJustDown(GamepadInput.DpadLeft)) {
+        else if (shouldMovePrev)
             row.prev();
-        }
     }
 
     public void draw() {
