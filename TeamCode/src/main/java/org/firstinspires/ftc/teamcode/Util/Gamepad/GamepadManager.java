@@ -1,15 +1,11 @@
 package org.firstinspires.ftc.teamcode.Util.Gamepad;
 
-import static java.lang.Math.abs;
-
 import com.qualcomm.robotcore.hardware.Gamepad;
 
 public class GamepadManager {
-
     private final Gamepad gamepad;
     private final Gamepad prevGamepad;
     private static final double triggerDeadZone = 0.3;
-    private double stickDeadzone = 0.15;
 
     public GamepadManager(Gamepad gamepad) {
         this.gamepad = gamepad;
@@ -19,6 +15,7 @@ public class GamepadManager {
     public boolean isDown(GamepadInput input) {
         return checkDown(this.gamepad, input);
     }
+
     public double getStickPos(GamepadInput stick){
         double value = 0;
 
@@ -36,15 +33,29 @@ public class GamepadManager {
                 value = gamepad.right_stick_y;
                 break;
             default:
-                return 0;
+                value = 0;
+                break;
         }
 
-        if (abs(value) >= stickDeadzone) {
-            return value;
+        return value;
+    }
+
+    public double getTriggerPos(GamepadInput trigger) {
+        double value = 0;
+
+        switch (trigger) {
+            case LeftTrigger:
+                value = gamepad.left_trigger;
+                break;
+            case RightTrigger:
+                value = gamepad.right_trigger;
+                break;
+            default:
+                value = 0;
+                break;
         }
-        else {
-            return 0;
-        }
+
+        return value;
     }
 
     public int getDirectionDown(GamepadInput positive, GamepadInput negative) {
