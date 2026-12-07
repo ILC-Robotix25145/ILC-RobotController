@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.Subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.Util.Algebra;
 import org.firstinspires.ftc.teamcode.Util.Gamepad.GamepadInput;
+import org.firstinspires.ftc.teamcode.Util.ShootLookupRecorder;
 import org.firstinspires.ftc.teamcode.Util.World;
 
 @TeleOp(name = "Main TeleOp")
@@ -18,6 +19,8 @@ public class MainTeleOp extends CustomOpMode {
     enum AimMode { MANUAL, AUTO_AIM, AUTO_SHOOT }
     AimMode aimMode = AimMode.MANUAL;
     AimMode lastAimMode = AimMode.MANUAL;
+
+    private final ShootLookupRecorder shootLookupRecorder = new ShootLookupRecorder();
 
     @Override
     protected void onLoop() {
@@ -151,6 +154,26 @@ public class MainTeleOp extends CustomOpMode {
             logger.infoLine(
                     "Flywheel 2 TPS: " + robot.turret.flywheelMotor2.getVelocity()
             );
+
+            double rx = 0.0;
+            double ry = 0.0;
+            if (robot.pinpoint.isAvailable()) {
+                rx = robot.pinpoint.getX();
+                ry = robot.pinpoint.getY();
+            }
+            shootLookupRecorder.update(
+                    robot.turret.getFlywheelRpm(),
+                    robot.turret.getHoodPosition(),
+                    rx,
+                    ry
+            );
+            if (gm2.isJustDown(GamepadInput.RightBumper)) {
+                shootLookupRecorder.savePending();
+            }
+            if (gm2.isJustDown(GamepadInput.LeftBumper)) {
+                shootLookupRecorder.discardPending();
+            }
+            shootLookupRecorder.logToPanels(logger);
         }
 
         // Intake

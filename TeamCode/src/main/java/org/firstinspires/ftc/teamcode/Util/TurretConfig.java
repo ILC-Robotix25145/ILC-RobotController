@@ -25,4 +25,7 @@ public class TurretConfig {
             {60, 1800, 0.52},
             {72, 2000, 0.54}
     };
+
+    // Recorded shots: {distance, robotX, robotY, hoodAngle, rpm}
+    public static double[][] RECORDED_SHOOT_TABLE = new double[20][5];
 }
