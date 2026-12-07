@@ -16,7 +16,7 @@ public class ChassisSubsystem extends Subsystem {
     public static double DRIVE_EXPONENT = 1.3;
     public static double ROTATION_EXPONENT = 1.2;
 
-    public static double ROTATION_SCALE = 0.65;
+    public static double ROTATION_SCALE = 1.0;
 
     private final DcMotorEx frontLeft;
     private final DcMotorEx backLeft;

@@ -38,7 +38,6 @@ public class MainAuto extends LinearOpMode {
 
     public static boolean shouldPark = true;
 
-
     private Pose pose(double[] p) {
         return poseFactory.of(p[0], p[1], p[2]);
     }
