@@ -8,6 +8,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.teamcode.Util.Algebra;
 import org.firstinspires.ftc.teamcode.Util.Logger;
+import org.firstinspires.ftc.teamcode.Util.PolynomialFitter;
 import org.firstinspires.ftc.teamcode.Util.RobotConfig;
 import org.firstinspires.ftc.teamcode.Util.TurretConfig;
 import org.firstinspires.ftc.teamcode.Util.PIDController;
@@ -250,43 +251,45 @@ public class TurretSubsystem extends Subsystem {
 
     private static class ShootParam {
         double distance;
-        double flywheelRPM;
+        double robotX;
+        double robotY;
         double hoodPosition;
+        double flywheelRPM;
 
-        ShootParam(double distance, double flywheelRpm, double hoodPosition) {
+        ShootParam(double distance, double robotX, double robotY, double hoodPosition, double flywheelRpm) {
             this.distance = distance;
-            this.flywheelRPM = flywheelRpm;
+            this.robotX = robotX;
+            this.robotY = robotY;
             this.hoodPosition = hoodPosition;
+            this.flywheelRPM = flywheelRpm;
+        }
+
+        static ShootParam fromRow(double[] row) {
+            return new ShootParam(row[0], row[1], row[2], row[3], row[4]);
         }
     }
 
-    public static ShootParam[] SHOOT_TABLE = {
-            new ShootParam(24,  2900, 0.47),
-            new ShootParam(36,  3350, 0.48),
-            new ShootParam(48,  3800, 0.52),
-            new ShootParam(60,  4250, 0.54),
-            new ShootParam(72,  4700, 0.55)
-    };
-
     private ShootParam getShootParam(double distance) {
-        int last = SHOOT_TABLE.length - 1;
-        if (distance <= SHOOT_TABLE[0].distance)
-            return SHOOT_TABLE[0];
-        if (distance >= SHOOT_TABLE[last].distance)
-            return SHOOT_TABLE[last];
+        double[][] table = TurretConfig.SHOOT_TABLE;
+        int n = table.length;
+        double minDist = table[0][0];
+        double maxDist = table[n - 1][0];
+        double clampedDist = Algebra.clamp(minDist, maxDist, distance);
 
-        for (int i = 0; i < last; i++) {
-            ShootParam a = SHOOT_TABLE[i];
-            ShootParam b = SHOOT_TABLE[i + 1];
-
-            if (distance >= a.distance && distance <= b.distance) {
-                double t = (distance - a.distance) / (b.distance - a.distance);
-                double rpm = a.flywheelRPM + t * (b.flywheelRPM - a.flywheelRPM);
-                double hood = a.hoodPosition + t * (b.hoodPosition - a.hoodPosition);
-                return new ShootParam(distance, rpm, hood);
-            }
+        double[] dists = new double[n];
+        double[] hoods = new double[n];
+        double[] rpms = new double[n];
+        for (int i = 0; i < n; i++) {
+            dists[i] = table[i][0];
+            hoods[i] = table[i][3];
+            rpms[i] = table[i][4];
         }
 
-        return SHOOT_TABLE[last];
+        PolynomialFitter hoodFit = new PolynomialFitter(dists, hoods, 3);
+        PolynomialFitter rpmFit = new PolynomialFitter(dists, rpms, 3);
+
+        double hood = hoodFit.evaluate(clampedDist);
+        double rpm = rpmFit.evaluate(clampedDist);
+        return new ShootParam(clampedDist, 0.0, 0.0, hood, rpm);
     }
 }
