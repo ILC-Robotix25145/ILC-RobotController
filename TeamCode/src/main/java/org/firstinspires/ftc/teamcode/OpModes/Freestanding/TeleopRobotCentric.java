@@ -7,8 +7,8 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 
 import org.firstinspires.ftc.teamcode.Util.RobotConfig;
 
-@TeleOp(name = "Freestanding Teleop")
-public class TeleopFree extends LinearOpMode {
+@TeleOp(name = "Teleop Robot Centric", group = "Rescue")
+public class TeleopRobotCentric extends LinearOpMode {
     private static final double DEADZONE = 0.1;
 
     @Override

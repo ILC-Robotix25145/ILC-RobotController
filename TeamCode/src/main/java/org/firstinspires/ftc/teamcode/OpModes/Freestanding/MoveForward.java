@@ -12,8 +12,8 @@ import org.firstinspires.ftc.teamcode.Util.Logger;
 import org.firstinspires.ftc.teamcode.Util.RobotConfig;
 import org.firstinspires.ftc.teamcode.Util.World;
 
-@Autonomous(name = "Drive Forward by Pinpoint", group = "Autonomous")
-public class AutoFree extends LinearOpMode {
+@Autonomous(name = "Move Forward (Pinpoint)", group = "Rescue")
+public class MoveForward extends LinearOpMode {
 
     private DcMotor frontLeft;
     private DcMotor backLeft;
