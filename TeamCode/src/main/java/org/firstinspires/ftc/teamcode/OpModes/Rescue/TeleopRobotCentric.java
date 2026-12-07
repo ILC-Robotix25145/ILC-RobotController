@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.OpModes.Freestanding;
+package org.firstinspires.ftc.teamcode.OpModes.Rescue;
 
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -9,7 +9,7 @@ import org.firstinspires.ftc.teamcode.Util.RobotConfig;
 
 @TeleOp(name = "Teleop Robot Centric", group = "Rescue")
 public class TeleopRobotCentric extends LinearOpMode {
-    private static final double DEADZONE = 0.1;
+    private static final double DEADZONE = 0.04;
 
     @Override
     public void runOpMode() {
@@ -30,7 +30,6 @@ public class TeleopRobotCentric extends LinearOpMode {
         waitForStart();
 
         while (opModeIsActive()) {
-
             double y = -gamepad1.left_stick_y;
             double x = gamepad1.left_stick_x;
             double rotation = gamepad1.right_stick_x;

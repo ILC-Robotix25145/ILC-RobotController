@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.OpModes.Freestanding;
+package org.firstinspires.ftc.teamcode.OpModes.Rescue;
 
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;

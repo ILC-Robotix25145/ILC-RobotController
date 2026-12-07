@@ -1,7 +1,7 @@
 package org.firstinspires.ftc.teamcode.OpModes;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.eventloop.opmode.Utility;
 
 import org.firstinspires.ftc.teamcode.Util.Config.ConfigClassScanner;
 import org.firstinspires.ftc.teamcode.Util.Config.ConfigMenu;
@@ -10,15 +10,14 @@ import org.firstinspires.ftc.teamcode.Util.Gamepad.GamepadManager;
 
 import java.util.List;
 
-@TeleOp(name = "Robot Config", group = "Config")
+@Utility(name = "Config Menu")
 public class ConfigMode extends LinearOpMode {
 
     @Override
     public void runOpMode() {
         GamepadManager pad = new GamepadManager(gamepad1);
 
-        List<Class<?>> configClasses =
-                ConfigClassScanner.findConfigClasses(hardwareMap.appContext);
+        List<Class<?>> configClasses = ConfigClassScanner.findConfigClasses(hardwareMap.appContext);
 
         OptionsManager manger = new OptionsManager(hardwareMap.appContext, configClasses);
         ConfigMenu menu = new ConfigMenu(telemetry, pad, manger, configClasses);
