@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Global.RobotConfig;
 import org.firstinspires.ftc.teamcode.Util.Algebra;
+import org.firstinspires.ftc.teamcode.Util.EnumCycler;
 import org.firstinspires.ftc.teamcode.Util.Gamepad.GamepadInput;
 import org.firstinspires.ftc.teamcode.Util.ShootLookupRecorder;
 import org.firstinspires.ftc.teamcode.Global.World;
@@ -14,11 +15,11 @@ public class MainTeleOp extends CustomOpMode {
     boolean slow = false;
 
     enum DriveMode { ROBOT_CENTRIC, FIELD_CENTRIC }
-    DriveMode driveMode = DriveMode.ROBOT_CENTRIC;
+    EnumCycler<DriveMode> driveMode = new EnumCycler<>(DriveMode.class, DriveMode.ROBOT_CENTRIC);
     double headingOffset = 0.0;
 
     enum AimMode { MANUAL, AUTO_AIM, AUTO_SHOOT }
-    AimMode aimMode = AimMode.MANUAL;
+    EnumCycler<AimMode> aimMode = new EnumCycler<>(AimMode.class, AimMode.AUTO_AIM);
     AimMode lastAimMode = AimMode.MANUAL;
 
     private final ShootLookupRecorder shootLookupRecorder = new ShootLookupRecorder();
@@ -26,10 +27,8 @@ public class MainTeleOp extends CustomOpMode {
     @Override
     protected void onLoop() {
         // Chassis
-        if (gm1.isJustPressed(RobotConfig.Drive.TOGGLE_DRIVE_MODE_INPUT)) {
-            if (driveMode == DriveMode.FIELD_CENTRIC) driveMode = DriveMode.ROBOT_CENTRIC;
-            else driveMode = DriveMode.FIELD_CENTRIC;
-        }
+        if (gm1.isJustPressed(RobotConfig.Drive.TOGGLE_DRIVE_MODE_INPUT))
+            driveMode.cycle();
 
         if (gm1.isJustPressed(GamepadInput.Back))
             headingOffset = robot.pinpoint.getHeading();
@@ -41,7 +40,7 @@ public class MainTeleOp extends CustomOpMode {
         double inputX = gm1.getStickPos(RobotConfig.Drive.X_STICK_INPUT);
         double inputRotation = gm1.getStickPos(RobotConfig.Drive.ROTATION_STICK_INPUT);
         double speed = slow ? RobotConfig.Drive.SLOW_SPEED : RobotConfig.Drive.NORMAL_SPEED;
-        switch (driveMode) {
+        switch (driveMode.get()) {
             case FIELD_CENTRIC:
                 robot.chassis.driveFieldCentric(
                         inputY,
@@ -81,22 +80,21 @@ public class MainTeleOp extends CustomOpMode {
         // Turret
         if (robot.turret.isAvailable()) {
             int aimModeDir = gm2.getDirectionJustDown(RobotConfig.Drive.NEXT_AIM_MODE_INPUT, RobotConfig.Drive.PREV_AIM_MODE_INPUT);
-            int n = AimMode.values().length;
-            aimMode = AimMode.values()[Math.floorMod(aimMode.ordinal() + aimModeDir, n)];
+            aimMode.cycle(aimModeDir);
             if (!robot.pinpoint.isAvailable()) {
-                aimMode = AimMode.MANUAL;
+                aimMode.set(AimMode.MANUAL);
                 robot.turret.resetAutoAim();
             }
 
-            if (lastAimMode == AimMode.AUTO_SHOOT && aimMode != AimMode.AUTO_SHOOT) {
+            if (lastAimMode == AimMode.AUTO_SHOOT && aimMode.get() != AimMode.AUTO_SHOOT) {
                 robot.turret.setFlywheelRPM(0);
             }
-            lastAimMode = aimMode;
+            lastAimMode = aimMode.get();
 
             double turretDir = -1 * gm2.getStickPos(RobotConfig.Drive.AIM_STICK_INPUT);
             int hoodDir = gm2.getDirectionDown(RobotConfig.Drive.AIM_HOOD_UP_INPUT, RobotConfig.Drive.AIM_HOOD_DOWN_INPUT);
             int rpmDir = gm2.getDirectionJustDown(RobotConfig.Drive.AIM_INC_RPM_INPUT, RobotConfig.Drive.AIM_DEC_RPM_INPUT);
-            switch (aimMode) {
+            switch (aimMode.get()) {
                 case MANUAL: {
                     robot.turret.resetAutoAim();
 

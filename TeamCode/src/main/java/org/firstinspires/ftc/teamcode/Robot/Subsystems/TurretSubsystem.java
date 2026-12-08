@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.Robot.Subsystems;
 
 import static org.firstinspires.ftc.teamcode.Global.RobotConfig.Turret.FLYWHEEL_MAX_TPS;
+import static org.firstinspires.ftc.teamcode.Global.RobotConfig.Turret.HOOD_CENTER;
 
 import com.bylazar.configurables.annotations.Configurable;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -104,6 +105,11 @@ public class TurretSubsystem extends Subsystem {
     public void resetAutoAim() {
         rotationPID.reset();
         rotationSpeed = 0;
+    }
+
+    public void resetAutoShoot() {
+        flywheelPID.reset();
+        setFlywheelRPM(0);
     }
 
     // Rotation
