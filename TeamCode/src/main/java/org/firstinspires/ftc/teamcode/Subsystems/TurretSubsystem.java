@@ -8,6 +8,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.teamcode.Robot.Robot;
 import org.firstinspires.ftc.teamcode.Util.Algebra;
 import org.firstinspires.ftc.teamcode.Util.Logger;
 import org.firstinspires.ftc.teamcode.Util.PolynomialFitter;
@@ -263,7 +264,7 @@ public class TurretSubsystem extends Subsystem {
     }
 
     private ShootParam getShootParam(double distance) {
-        double[][] table = TurretConfig.SHOOT_TABLE;
+        double[][] table = RobotConfig.Turret.SHOOT_TABLE;
         int n = table.length;
         double minDist = table[0][0];
         double maxDist = table[n - 1][0];
