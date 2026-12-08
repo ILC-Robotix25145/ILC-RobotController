@@ -26,7 +26,7 @@ public class MainTeleOp extends CustomOpMode {
     @Override
     protected void onLoop() {
         // Chassis
-        if (gm1.isJustPressed(GamepadInput.Guide)) {
+        if (gm1.isJustPressed(RobotConfig.Drive.TOGGLE_DRIVE_MODE_INPUT)) {
             if (driveMode == DriveMode.FIELD_CENTRIC) driveMode = DriveMode.ROBOT_CENTRIC;
             else driveMode = DriveMode.FIELD_CENTRIC;
         }
@@ -34,12 +34,12 @@ public class MainTeleOp extends CustomOpMode {
         if (gm1.isJustPressed(GamepadInput.Back))
             headingOffset = robot.pinpoint.getHeading();
 
-        if (gm1.isJustPressed(GamepadInput.LeftStickButton))
+        if (gm1.isJustPressed(RobotConfig.Drive.TOGGLE_SLOW_INPUT))
             slow = !slow;
 
-        double inputY = -gm1.getStickPos(GamepadInput.LeftStickY);
-        double inputX = gm1.getStickPos(GamepadInput.LeftStickX);
-        double inputRotation = gm1.getStickPos(GamepadInput.RightStickX);
+        double inputY = -gm1.getStickPos(RobotConfig.Drive.Y_STICK_INPUT);
+        double inputX = gm1.getStickPos(RobotConfig.Drive.X_STICK_INPUT);
+        double inputRotation = gm1.getStickPos(RobotConfig.Drive.ROTATION_STICK_INPUT);
         double speed = slow ? RobotConfig.Drive.SLOW_SPEED : RobotConfig.Drive.NORMAL_SPEED;
         switch (driveMode) {
             case FIELD_CENTRIC:
@@ -80,7 +80,7 @@ public class MainTeleOp extends CustomOpMode {
 
         // Turret
         if (robot.turret.isAvailable()) {
-            int aimModeDir = gm2.getDirectionJustDown(GamepadInput.B, GamepadInput.X);
+            int aimModeDir = gm2.getDirectionJustDown(RobotConfig.Drive.NEXT_AIM_MODE_INPUT, RobotConfig.Drive.PREV_AIM_MODE_INPUT);
             int n = AimMode.values().length;
             aimMode = AimMode.values()[Math.floorMod(aimMode.ordinal() + aimModeDir, n)];
             if (!robot.pinpoint.isAvailable()) {
@@ -93,9 +93,9 @@ public class MainTeleOp extends CustomOpMode {
             }
             lastAimMode = aimMode;
 
-            double turretDir = -1 * gm2.getStickPos(GamepadInput.LeftStickX);
-            int hoodDir = gm2.getDirectionDown(GamepadInput.DpadUp, GamepadInput.DpadDown);
-            int rpmDir = gm2.getDirectionJustDown(GamepadInput.DpadRight, GamepadInput.DpadLeft);
+            double turretDir = -1 * gm2.getStickPos(RobotConfig.Drive.AIM_STICK_INPUT);
+            int hoodDir = gm2.getDirectionDown(RobotConfig.Drive.AIM_HOOD_UP_INPUT, RobotConfig.Drive.AIM_HOOD_DOWN_INPUT);
+            int rpmDir = gm2.getDirectionJustDown(RobotConfig.Drive.AIM_INC_RPM_INPUT, RobotConfig.Drive.AIM_DEC_RPM_INPUT);
             switch (aimMode) {
                 case MANUAL: {
                     robot.turret.resetAutoAim();
@@ -181,10 +181,10 @@ public class MainTeleOp extends CustomOpMode {
 
         // Intake
         if (robot.intake.isAvailable()) {
-            if (gm1.isJustPressed(GamepadInput.RightBumper))
+            if (gm1.isJustPressed(RobotConfig.Drive.TOGGLE_FLOWER_INTAKE_INPUT))
                 robot.intake.toggleFlowerIntake();
 
-            int intakeDir = gm2.getDirectionDown(GamepadInput.Y, GamepadInput.A);
+            int intakeDir = gm2.getDirectionDown(RobotConfig.Drive.INTAKE_IN_INPUT, RobotConfig.Drive.INTAKE_OUT_INPUT);
             robot.intake.setPower(intakeDir * RobotConfig.Intake.POWER);
 
             logger.debug(

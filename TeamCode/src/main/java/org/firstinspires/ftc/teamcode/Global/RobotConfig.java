@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.Global;
 import com.bylazar.configurables.annotations.Configurable;
 
 import org.firstinspires.ftc.teamcode.Util.Config.Option;
+import org.firstinspires.ftc.teamcode.Util.Gamepad.GamepadInput;
 import org.firstinspires.ftc.teamcode.Util.Logger;
 
 public final class RobotConfig {
@@ -153,6 +154,24 @@ public final class RobotConfig {
         public static double TURRET_ADJUSTMENT_STEP = 0.5;
         public static double HOOD_ADJUSTMENT_STEP = 0.01;
         public static int RPM_ADJUSTMENT_STEP = 100;
+
+        public static GamepadInput TOGGLE_DRIVE_MODE_INPUT = GamepadInput.Guide;
+        public static GamepadInput TOGGLE_SLOW_INPUT = GamepadInput.X;
+        public static GamepadInput X_STICK_INPUT = GamepadInput.LeftStickX;
+        public static GamepadInput Y_STICK_INPUT = GamepadInput.LeftStickY;
+        public static GamepadInput ROTATION_STICK_INPUT = GamepadInput.RightStickX;
+
+        public static GamepadInput PREV_AIM_MODE_INPUT = GamepadInput.LeftBumper;
+        public static GamepadInput NEXT_AIM_MODE_INPUT = GamepadInput.RightBumper;
+        public static GamepadInput AIM_STICK_INPUT = GamepadInput.LeftStickX;
+        public static GamepadInput AIM_HOOD_UP_INPUT = GamepadInput.DpadUp;
+        public static GamepadInput AIM_HOOD_DOWN_INPUT = GamepadInput.DpadDown;
+        public static GamepadInput AIM_INC_RPM_INPUT = GamepadInput.DpadRight;
+        public static GamepadInput AIM_DEC_RPM_INPUT = GamepadInput.DpadLeft;
+
+        public static GamepadInput INTAKE_IN_INPUT = GamepadInput.RightTrigger;
+        public static GamepadInput INTAKE_OUT_INPUT = GamepadInput.LeftTrigger;
+        public static GamepadInput TOGGLE_FLOWER_INTAKE_INPUT = GamepadInput.Y;
     }
 
     @Configurable
