@@ -155,6 +155,11 @@ public final class RobotConfig {
         public static int RPM_ADJUSTMENT_STEP = 100;
     }
 
+    @Configurable
+    public static final class Auto {
+        public static boolean SHOULD_PARK = true;
+    }
+
     public static void logShortInfo(Logger logger) {
         logger.info(
                 "%s #%s | %s Build | v%s",

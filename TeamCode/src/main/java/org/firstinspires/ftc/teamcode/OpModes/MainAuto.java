@@ -20,7 +20,6 @@ import org.firstinspires.ftc.teamcode.Pedro.Constants;
 import org.firstinspires.ftc.teamcode.Global.RobotConfig;
 import org.firstinspires.ftc.teamcode.Global.World;
 
-@Configurable
 @Autonomous(name = "Main Auto")
 public class MainAuto extends LinearOpMode {
     private Follower follower;
@@ -35,8 +34,6 @@ public class MainAuto extends LinearOpMode {
     private static final double[] RED_FAR_PARK = {12, 120, -90};
     private static final double[] RED_CLOSE_LEAVE  = {30, 25, 90};
     private static final double[] RED_CLOSE_PARK = {13, 95, 90};
-
-    public static boolean shouldPark = true;
 
     private Pose pose(double[] p) {
         return poseFactory.of(p[0], p[1], p[2]);
@@ -60,7 +57,7 @@ public class MainAuto extends LinearOpMode {
     }
 
     public Command autoRoutine() {
-        if (shouldPark) {
+        if (RobotConfig.Auto.SHOULD_PARK) {
             return sequential(
                     follow(follower, leavePath()),
                     follow(follower, parkPath())
