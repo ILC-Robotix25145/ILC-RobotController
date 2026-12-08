@@ -1,0 +1,156 @@
+package org.firstinspires.ftc.teamcode.Global;
+
+import com.bylazar.configurables.annotations.Configurable;
+
+import org.firstinspires.ftc.teamcode.Util.Config.Option;
+import org.firstinspires.ftc.teamcode.Util.Logger;
+
+public final class RobotConfig {
+    private RobotConfig() {}
+
+    @Configurable
+    public static final class Software {
+        public enum SoftwareType {
+            COMPETITION,
+            PRACTICE,
+            DEBUG
+        }
+
+        public static final int TEAM_NUMBER = 25145;
+        public static final String TEAM_NAME = "ILC Robotix";
+        public static String VERSION = "0.1.0";
+        public static SoftwareType TYPE = SoftwareType.DEBUG;
+    }
+
+    @Configurable
+    public static final class Match {
+        private Match() {}
+
+        public enum Alliance {
+            RED,
+            BLUE
+        }
+
+        public enum StartPosition {
+            CLOSE,
+            FAR
+        }
+
+        @Option
+        public static Alliance ALLIANCE = Alliance.BLUE;
+
+        @Option
+        public static StartPosition START_POSITION = StartPosition.CLOSE;
+
+        public static double START_X_RED_CLOSE = 55.4;
+        public static double START_Y_RED_CLOSE = 8.5;
+        public static double START_X_BLUE_CLOSE = 86;
+        public static double START_Y_BLUE_CLOSE = 133;
+
+        public static double START_X_RED_FAR = 62;
+        public static double START_Y_RED_FAR = 133;
+        public static double START_X_BLUE_FAR = 79;
+        public static double START_Y_BLUE_FAR = 8.0;
+
+
+        public static double TARGET_X_RED_CLOSE = 57.5;
+        public static double TARGET_Y_RED_CLOSE = 58.0;
+        public static double TARGET_X_RED_FAR = 57.5;
+        public static double TARGET_Y_RED_FAR = 82.0;
+
+        public static double TARGET_X_BLUE_CLOSE = 84;
+        public static double TARGET_Y_BLUE_CLOSE = 82.0;
+        public static double TARGET_X_BLUE_FAR = 84;
+        public static double TARGET_Y_BLUE_FAR = 58.0;
+
+        public static double OVERRIDE_START_X = Double.NaN;
+        public static double OVERRIDE_START_Y = Double.NaN;
+    }
+
+    @Configurable
+    public static final class Dimensions {
+        public static double ROBOT_LENGTH = 17.1735;
+        public static double ROBOT_WIDTH = 16.85;
+        public static double FIELD_SIZE = 144;
+    }
+
+    @Configurable
+    public static final class Motors {
+        public static String FRONT_LEFT = "frontLeft";
+        public static String BACK_LEFT = "backLeft";
+        public static String FRONT_RIGHT = "frontRight";
+        public static String BACK_RIGHT = "backRight";
+
+        public static String INTAKE_MOTOR = "intake";
+        public static String FLOWER_INTAKE_SERVO = "flowerIntake";
+
+        public static String TURRET_MOTOR = "turretMotor";
+        public static String TURRET_MOTOR1 = "turretMotor1";
+        public static String ROTATION_MOTOR = "rotationMotor";
+        public static String HOOD_SERVO = "hoodServo";
+
+        public static String PINPOINT = "pinpoint";
+    }
+
+    @Configurable
+    public static final class Turret {
+        public static double ROT_KP = 0.4584;
+        public static double ROT_KI = 0.0;
+        public static double ROT_KD = 0.0;
+
+        public static double FLY_KP = 0.0002;
+        public static double FLY_KI = 0.0002;
+        public static double FLY_KD = 0.0;
+
+        public static double MIN_ANGLE_DEG = -80.0;
+        public static double MAX_ANGLE_DEG = 80.0;
+
+        public static double TURRET_TICKS_PER_REV = 1860.0;
+
+        public static double TICKS_PER_MOTOR_REV = 28.0;
+        public static double FLYWHEEL_GEAR_RATIO = 1.0;
+
+        public static double FLYWHEEL_MAX_TPS = 2300.0;
+
+        public static double HOOD_CENTER = 0.5;
+        public static double HOOD_RANGE = 0.08;
+    }
+
+    @Configurable
+    public static final class Chassis {
+        public static double STRAFE_MULTIPLIER = 1.0;
+        public static double DEADZONE = 0.04;
+
+        public static double DRIVE_EXPONENT = 1.3;
+        public static double ROTATION_EXPONENT = 1.2;
+
+        public static double ROTATION_SCALE = 1.0;
+    }
+
+    @Configurable
+    public static final class Intake {
+        public static double POWER = 1.0;
+        public static double FLOWER_ON = 0.0;
+        public static double FLOWER_OFF = 0.8;
+        public static double FLOWER_COMPACT = 1.0;
+    }
+
+    @Configurable
+    public static final class Drive {
+        public static double SLOW_SPEED = 0.3;
+        public static double NORMAL_SPEED = 1.0;
+
+        public static double TURRET_ADJUSTMENT_STEP = 0.5;
+        public static double HOOD_ADJUSTMENT_STEP = 0.01;
+        public static int RPM_ADJUSTMENT_STEP = 100;
+    }
+
+    public static void logShortInfo(Logger logger) {
+        logger.info(
+                "%s #%s | %s Build | v%s",
+                Software.TEAM_NAME,
+                Software.TEAM_NUMBER,
+                Software.TYPE,
+                Software.VERSION);
+    }
+}

@@ -2,17 +2,14 @@ package org.firstinspires.ftc.teamcode.OpModes;
 
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.Subsystems.IntakeSubsystem;
+import org.firstinspires.ftc.teamcode.Global.RobotConfig;
 import org.firstinspires.ftc.teamcode.Util.Algebra;
 import org.firstinspires.ftc.teamcode.Util.Gamepad.GamepadInput;
 import org.firstinspires.ftc.teamcode.Util.ShootLookupRecorder;
-import org.firstinspires.ftc.teamcode.Util.World;
+import org.firstinspires.ftc.teamcode.Global.World;
 
 @TeleOp(name = "Main TeleOp")
 public class MainTeleOp extends CustomOpMode {
-    public static double TURRET_ADJUSTMENT_STEP = 0.5;
-    public static double HOOD_ADJUSTMENT_STEP = 0.01;
-    public static int RPM_ADJUSTMENT_STEP = 100;
 
     boolean slow = false;
 
@@ -43,7 +40,7 @@ public class MainTeleOp extends CustomOpMode {
         double inputY = -gm1.getStickPos(GamepadInput.LeftStickY);
         double inputX = gm1.getStickPos(GamepadInput.LeftStickX);
         double inputRotation = gm1.getStickPos(GamepadInput.RightStickX);
-        double speed = slow ? 0.3 : 1.0;
+        double speed = slow ? RobotConfig.Drive.SLOW_SPEED : RobotConfig.Drive.NORMAL_SPEED;
         switch (driveMode) {
             case FIELD_CENTRIC:
                 robot.chassis.driveFieldCentric(
@@ -103,9 +100,9 @@ public class MainTeleOp extends CustomOpMode {
                 case MANUAL: {
                     robot.turret.resetAutoAim();
 
-                    robot.turret.setRotationSpeed(turretDir * TURRET_ADJUSTMENT_STEP);
-                    robot.turret.adjustHood(hoodDir * HOOD_ADJUSTMENT_STEP);
-                    robot.turret.adjustRpm(rpmDir * RPM_ADJUSTMENT_STEP);
+                    robot.turret.setRotationSpeed(turretDir * RobotConfig.Drive.TURRET_ADJUSTMENT_STEP);
+                    robot.turret.adjustHood(hoodDir * RobotConfig.Drive.HOOD_ADJUSTMENT_STEP);
+                    robot.turret.adjustRpm(rpmDir * RobotConfig.Drive.RPM_ADJUSTMENT_STEP);
 
                     break;
                 }
@@ -116,8 +113,8 @@ public class MainTeleOp extends CustomOpMode {
                             robot.pinpoint.getHeading()
                     );
 
-                    robot.turret.adjustHood(hoodDir * HOOD_ADJUSTMENT_STEP);
-                    robot.turret.adjustRpm(rpmDir * RPM_ADJUSTMENT_STEP);
+                    robot.turret.adjustHood(hoodDir * RobotConfig.Drive.HOOD_ADJUSTMENT_STEP);
+                    robot.turret.adjustRpm(rpmDir * RobotConfig.Drive.RPM_ADJUSTMENT_STEP);
 
                     break;
                 }
@@ -188,7 +185,7 @@ public class MainTeleOp extends CustomOpMode {
                 robot.intake.toggleFlowerIntake();
 
             int intakeDir = gm2.getDirectionDown(GamepadInput.Y, GamepadInput.A);
-            robot.intake.setPower(intakeDir * IntakeSubsystem.DESIRED_POWER);
+            robot.intake.setPower(intakeDir * RobotConfig.Intake.POWER);
 
             logger.debug(
                     "Intake: power=%.2f flowerPosition=%.2f",

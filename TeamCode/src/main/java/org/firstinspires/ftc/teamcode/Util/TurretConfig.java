@@ -8,15 +8,6 @@ import java.util.List;
 
 @Configurable
 public class TurretConfig {
-    // Rotation PID
-    public static double ROT_KP = 0.4584;
-    public static double ROT_KI = 0.0;
-    public static double ROT_KD = 0.0;
-
-    // Flywheel PID
-    public static double FLY_KP = 0.0002;
-    public static double FLY_KI = 0.0002;
-    public static double FLY_KD = 0.0;
 
     // {distance, robotX, robotY, hoodAngle, rpm}
     public static double[][] SHOOT_TABLE = {

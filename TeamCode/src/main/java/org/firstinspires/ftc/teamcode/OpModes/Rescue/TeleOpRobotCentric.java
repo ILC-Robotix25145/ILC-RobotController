@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
-import org.firstinspires.ftc.teamcode.Util.RobotConfig;
+import org.firstinspires.ftc.teamcode.Global.RobotConfig;
 
 @TeleOp(name = "TeleOp Robot Centric", group = "Rescue")
 public class TeleOpRobotCentric extends LinearOpMode {
@@ -14,10 +14,10 @@ public class TeleOpRobotCentric extends LinearOpMode {
     @Override
     public void runOpMode() {
 
-        DcMotor frontLeft = hardwareMap.get(DcMotor.class, RobotConfig.FRONT_LEFT);
-        DcMotor backLeft = hardwareMap.get(DcMotor.class, RobotConfig.BACK_LEFT);
-        DcMotor frontRight = hardwareMap.get(DcMotor.class, RobotConfig.FRONT_RIGHT);
-        DcMotor backRight = hardwareMap.get(DcMotor.class, RobotConfig.BACK_RIGHT);
+        DcMotor frontLeft = hardwareMap.get(DcMotor.class, RobotConfig.Motors.FRONT_LEFT);
+        DcMotor backLeft = hardwareMap.get(DcMotor.class, RobotConfig.Motors.BACK_LEFT);
+        DcMotor frontRight = hardwareMap.get(DcMotor.class, RobotConfig.Motors.FRONT_RIGHT);
+        DcMotor backRight = hardwareMap.get(DcMotor.class, RobotConfig.Motors.BACK_RIGHT);
 
         frontLeft.setDirection(DcMotor.Direction.REVERSE);
         backLeft.setDirection(DcMotor.Direction.REVERSE);

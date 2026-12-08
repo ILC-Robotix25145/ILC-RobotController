@@ -6,15 +6,15 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.Util.Logger;
-import org.firstinspires.ftc.teamcode.Util.RobotConfig;
-import org.firstinspires.ftc.teamcode.Util.World;
+import org.firstinspires.ftc.teamcode.Global.RobotConfig;
+import org.firstinspires.ftc.teamcode.Global.World;
 
 public class PinpointSubsystem extends Subsystem {
     GoBildaPinpointDriver pinpoint;
 
     public PinpointSubsystem(HardwareMap hardwareMap, Logger logger) {
         super(hardwareMap, logger, Requirement.OPTIONAL);
-        pinpoint = getHardware(GoBildaPinpointDriver.class, RobotConfig.PINPOINT);
+        pinpoint = getHardware(GoBildaPinpointDriver.class, RobotConfig.Motors.PINPOINT);
     }
 
     @Override

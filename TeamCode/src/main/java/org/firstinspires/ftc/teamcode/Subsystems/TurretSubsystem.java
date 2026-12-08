@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.Subsystems;
 
+import static org.firstinspires.ftc.teamcode.Global.RobotConfig.Turret.FLYWHEEL_MAX_TPS;
+
 import com.bylazar.configurables.annotations.Configurable;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -9,10 +11,10 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.teamcode.Util.Algebra;
 import org.firstinspires.ftc.teamcode.Util.Logger;
 import org.firstinspires.ftc.teamcode.Util.PolynomialFitter;
-import org.firstinspires.ftc.teamcode.Util.RobotConfig;
+import org.firstinspires.ftc.teamcode.Global.RobotConfig;
 import org.firstinspires.ftc.teamcode.Util.TurretConfig;
 import org.firstinspires.ftc.teamcode.Util.PIDController;
-import org.firstinspires.ftc.teamcode.Util.World;
+import org.firstinspires.ftc.teamcode.Global.World;
 
 @Configurable
 public class TurretSubsystem extends Subsystem {
@@ -24,10 +26,10 @@ public class TurretSubsystem extends Subsystem {
     public TurretSubsystem(HardwareMap hardwareMap, Logger logger) {
         super(hardwareMap, logger, Requirement.OPTIONAL);
         logger.infoLine("Initializing Turret Subsystem");
-        flywheelMotor1 = getHardware(DcMotorEx.class, RobotConfig.TURRET_MOTOR);
-        flywheelMotor2 = getHardware(DcMotorEx.class, RobotConfig.TURRET_MOTOR1);
-        rotationMotor = getHardware(DcMotorEx.class, RobotConfig.ROTATION_MOTOR);
-        hoodServo = getHardware(Servo.class, RobotConfig.HOOD_SERVO);
+        flywheelMotor1 = getHardware(DcMotorEx.class, RobotConfig.Motors.TURRET_MOTOR);
+        flywheelMotor2 = getHardware(DcMotorEx.class, RobotConfig.Motors.TURRET_MOTOR1);
+        rotationMotor = getHardware(DcMotorEx.class, RobotConfig.Motors.ROTATION_MOTOR);
+        hoodServo = getHardware(Servo.class, RobotConfig.Motors.HOOD_SERVO);
     }
 
     @Override
@@ -57,8 +59,8 @@ public class TurretSubsystem extends Subsystem {
 
     @Override
     public void onLoop() {
-        rotationPID.setPID(TurretConfig.ROT_KP, TurretConfig.ROT_KI, TurretConfig.ROT_KD);
-        flywheelPID.setPID(TurretConfig.FLY_KP, TurretConfig.FLY_KI, TurretConfig.FLY_KD);
+        rotationPID.setPID(RobotConfig.Turret.ROT_KP, RobotConfig.Turret.ROT_KI, RobotConfig.Turret.ROT_KD);
+        flywheelPID.setPID(RobotConfig.Turret.FLY_KP, RobotConfig.Turret.FLY_KI, RobotConfig.Turret.FLY_KD);
 
         flywheelPower = computeFlywheelPower();
         flywheelMotor1.setPower(flywheelPower);
@@ -106,15 +108,11 @@ public class TurretSubsystem extends Subsystem {
     }
 
     // Rotation
-    private static final double TURRET_TICKS_PER_REV = 1860.0;
-
-    private static final double MIN_ANGLE_DEG = -80.0;
-    private static final double MAX_ANGLE_DEG = 80.0;
-    private static final double MIN_ANGLE = Math.toRadians(MIN_ANGLE_DEG);
-    private static final double MAX_ANGLE = Math.toRadians(MAX_ANGLE_DEG);
+    private static final double MIN_ANGLE = Math.toRadians(RobotConfig.Turret.MIN_ANGLE_DEG);
+    private static final double MAX_ANGLE = Math.toRadians(RobotConfig.Turret.MAX_ANGLE_DEG);
 
     private double rotationSpeed = 0.0;
-    public final PIDController rotationPID = new PIDController(0.7, 0.0, 0.0);
+    public final PIDController rotationPID = new PIDController(RobotConfig.Turret.ROT_KP, RobotConfig.Turret.ROT_KI, RobotConfig.Turret.ROT_KD);
 
     public int getRotationTicks() {
         return rotationMotor.getCurrentPosition();
@@ -125,7 +123,7 @@ public class TurretSubsystem extends Subsystem {
     }
 
     public double getTurretAngle() {
-        return rotationMotor.getCurrentPosition() * 2.0 * Math.PI / TURRET_TICKS_PER_REV;
+        return rotationMotor.getCurrentPosition() * 2.0 * Math.PI / RobotConfig.Turret.TURRET_TICKS_PER_REV;
     }
 
     public double getTurretAngleDeg() {
@@ -146,13 +144,9 @@ public class TurretSubsystem extends Subsystem {
     }
 
     // Flywheel
-    private static final double TICKS_PER_MOTOR_REV = 28.0;
-    private static final double FLYWHEEL_GEAR_RATIO = 1.0;
-    private static final double FLYWHEEL_TICKS_PER_REV = TICKS_PER_MOTOR_REV * FLYWHEEL_GEAR_RATIO;
-
-    private static final double FLYWHEEL_MAX_TPS = 2300.0;
+    private static final double FLYWHEEL_TICKS_PER_REV = RobotConfig.Turret.TICKS_PER_MOTOR_REV * RobotConfig.Turret.FLYWHEEL_GEAR_RATIO;
     private static final double FLYWHEEL_KF = 1.0 / FLYWHEEL_MAX_TPS;
-    private final PIDController flywheelPID = new PIDController(0.0002,  0.0002, 0.0);
+    private final PIDController flywheelPID = new PIDController(RobotConfig.Turret.FLY_KP,  RobotConfig.Turret.FLY_KI, RobotConfig.Turret.FLY_KD);
 
     private double targetRpm = 0.0;
     private double flywheelPower = 0.0;
@@ -208,8 +202,7 @@ public class TurretSubsystem extends Subsystem {
     }
 
     // Hood
-    private static final double HOOD_CENTER = 0.5;
-    private static final double HOOD_RANGE = 0.08;
+
 
     private double hoodPosition = 0.0;
 
@@ -222,8 +215,8 @@ public class TurretSubsystem extends Subsystem {
             return;
 
         hoodPosition = Algebra.clamp(
-                HOOD_CENTER - HOOD_RANGE / 2.0,
-                HOOD_CENTER + HOOD_RANGE / 2.0,
+                RobotConfig.Turret.HOOD_CENTER - RobotConfig.Turret.HOOD_RANGE / 2.0,
+                RobotConfig.Turret.HOOD_CENTER + RobotConfig.Turret.HOOD_RANGE / 2.0,
                 pos);
         hoodServo.setPosition(hoodPosition);
     }

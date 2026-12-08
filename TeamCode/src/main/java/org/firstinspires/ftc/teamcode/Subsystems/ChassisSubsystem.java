@@ -1,23 +1,13 @@
 package org.firstinspires.ftc.teamcode.Subsystems;
 
-import com.bylazar.configurables.annotations.Configurable;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.teamcode.Util.Algebra;
 import org.firstinspires.ftc.teamcode.Util.Logger;
-import org.firstinspires.ftc.teamcode.Util.RobotConfig;
+import org.firstinspires.ftc.teamcode.Global.RobotConfig;
 
-@Configurable
 public class ChassisSubsystem extends Subsystem {
-    public static double STRAFE_MULTIPLIER = 1.0;
-    public static double DEADZONE = 0.04;
-
-    public static double DRIVE_EXPONENT = 1.3;
-    public static double ROTATION_EXPONENT = 1.2;
-
-    public static double ROTATION_SCALE = 1.0;
-
     private final DcMotorEx frontLeft;
     private final DcMotorEx backLeft;
     private final DcMotorEx frontRight;
@@ -32,10 +22,10 @@ public class ChassisSubsystem extends Subsystem {
     public ChassisSubsystem(HardwareMap hardwareMap, Logger logger) {
         super(hardwareMap, logger);
         logger.infoLine("Initializing Chassis subsystem");
-        frontLeft = getHardware(DcMotorEx.class, RobotConfig.FRONT_LEFT);
-        backLeft = getHardware(DcMotorEx.class, RobotConfig.BACK_LEFT);
-        frontRight = getHardware(DcMotorEx.class, RobotConfig.FRONT_RIGHT);
-        backRight = getHardware(DcMotorEx.class, RobotConfig.BACK_RIGHT);
+        frontLeft = getHardware(DcMotorEx.class, RobotConfig.Motors.FRONT_LEFT);
+        backLeft = getHardware(DcMotorEx.class, RobotConfig.Motors.BACK_LEFT);
+        frontRight = getHardware(DcMotorEx.class, RobotConfig.Motors.FRONT_RIGHT);
+        backRight = getHardware(DcMotorEx.class, RobotConfig.Motors.BACK_RIGHT);
     }
 
     @Override
@@ -76,27 +66,27 @@ public class ChassisSubsystem extends Subsystem {
         if (!isAvailable())
             return;
 
-        y = processInput(y, DRIVE_EXPONENT);
-        x = processInput(x, DRIVE_EXPONENT);
-        rotation = processInput(rotation, ROTATION_EXPONENT) * ROTATION_SCALE;
+        y = processInput(y, RobotConfig.Chassis.DRIVE_EXPONENT);
+        x = processInput(x, RobotConfig.Chassis.DRIVE_EXPONENT);
+        rotation = processInput(rotation, RobotConfig.Chassis.ROTATION_EXPONENT) * RobotConfig.Chassis.ROTATION_SCALE;
 
-        setDrivePowers(y, x * STRAFE_MULTIPLIER, rotation, speedMultiplier);
+        setDrivePowers(y, x * RobotConfig.Chassis.STRAFE_MULTIPLIER, rotation, speedMultiplier);
     }
 
     public void driveFieldCentric(double y, double x, double rotation, double speedMultiplier, double robotHeading) {
         if (!isAvailable())
             return;
 
-        y = processInput(y, DRIVE_EXPONENT);
-        x = processInput(x, DRIVE_EXPONENT);
-        rotation = processInput(rotation, ROTATION_EXPONENT) * ROTATION_SCALE;
+        y = processInput(y, RobotConfig.Chassis.DRIVE_EXPONENT);
+        x = processInput(x, RobotConfig.Chassis.DRIVE_EXPONENT);
+        rotation = processInput(rotation, RobotConfig.Chassis.ROTATION_EXPONENT) * RobotConfig.Chassis.ROTATION_SCALE;
 
         double cos = Math.cos(-robotHeading);
         double sin = Math.sin(-robotHeading);
         double robotX = x * cos - y * sin;
         double robotY = x * sin + y * cos;
 
-        setDrivePowers(robotY, robotX * STRAFE_MULTIPLIER, rotation, speedMultiplier);
+        setDrivePowers(robotY, robotX * RobotConfig.Chassis.STRAFE_MULTIPLIER, rotation, speedMultiplier);
     }
 
     private void setDrivePowers(double y, double x, double rotation, double speedMultiplier) {
@@ -121,10 +111,10 @@ public class ChassisSubsystem extends Subsystem {
     }
 
     public double processInput(double value, double exponent) {
-        if (Math.abs(value) < DEADZONE)
+        if (Math.abs(value) < RobotConfig.Chassis.DEADZONE)
             return 0.0;
 
-        double scaled = (Math.abs(value) - DEADZONE) / (1.0 - DEADZONE);
+        double scaled = (Math.abs(value) - RobotConfig.Chassis.DEADZONE) / (1.0 - RobotConfig.Chassis.DEADZONE);
         return Math.copySign(Math.pow(scaled, exponent), value);
     }
 }

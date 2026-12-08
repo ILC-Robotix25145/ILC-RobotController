@@ -17,8 +17,8 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.Pedro.Constants;
-import org.firstinspires.ftc.teamcode.Util.RobotConfig;
-import org.firstinspires.ftc.teamcode.Util.World;
+import org.firstinspires.ftc.teamcode.Global.RobotConfig;
+import org.firstinspires.ftc.teamcode.Global.World;
 
 @Configurable
 @Autonomous(name = "Main Auto")
@@ -47,8 +47,8 @@ public class MainAuto extends LinearOpMode {
     private void buildPoses() {
         start = poseFactory.of(World.getStartX(), World.getStartY(), World.getStartHeadingDeg());
 
-        boolean red = RobotConfig.ALLIANCE == RobotConfig.Alliance.RED;
-        boolean close = RobotConfig.START_POSITION == RobotConfig.StartPosition.CLOSE;
+        boolean red = RobotConfig.Match.ALLIANCE == RobotConfig.Match.Alliance.RED;
+        boolean close = RobotConfig.Match.START_POSITION == RobotConfig.Match.StartPosition.CLOSE;
 
         if (red) {
             leave = pose(close ? RED_CLOSE_LEAVE : RED_FAR_LEAVE);
@@ -89,8 +89,8 @@ public class MainAuto extends LinearOpMode {
 
             World.saveEndPose(follower.pose().x(), follower.pose().y(), follower.pose().heading());
 
-            telemetry.addData("alliance", RobotConfig.ALLIANCE);
-            telemetry.addData("start", RobotConfig.START_POSITION);
+            telemetry.addData("alliance", RobotConfig.Match.ALLIANCE);
+            telemetry.addData("start", RobotConfig.Match.START_POSITION);
             telemetry.addData("x", follower.pose().x());
             telemetry.addData("y", follower.pose().y());
             telemetry.addData("heading", follower.pose().heading());
