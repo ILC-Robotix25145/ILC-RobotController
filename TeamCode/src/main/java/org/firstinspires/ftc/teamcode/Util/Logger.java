@@ -4,6 +4,7 @@ import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.Global.RobotConfig;
 
 public class Logger {
     public enum Level {
@@ -19,8 +20,21 @@ public class Logger {
     private final TelemetryManager panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
 
     public Logger(Telemetry telemetry) {
-        this(telemetry, Level.DEBUG);
+        this.telemetry = telemetry;
+        switch (RobotConfig.Software.TYPE) {
+            case COMPETITION:
+                this.level = Level.NONE;
+                break;
+            case PRACTICE:
+                this.level = Level.WARN;
+                break;
+            case DEBUG:
+            default:
+                this.level = Level.DEBUG;
+                break;
+        }
     }
+
     public Logger(Telemetry telemetry, Level level) {
         this.telemetry = telemetry;
         this.level = level;
