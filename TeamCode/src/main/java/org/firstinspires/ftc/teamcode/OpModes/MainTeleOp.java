@@ -79,7 +79,7 @@ public class MainTeleOp extends CustomOpMode {
 
         // Turret
         if (robot.turret.isAvailable()) {
-            int aimModeDir = gm2.getDirectionJustDown(RobotConfig.Drive.NEXT_AIM_MODE_INPUT, RobotConfig.Drive.PREV_AIM_MODE_INPUT);
+            int aimModeDir = gm2.getDirectionJustPressed(RobotConfig.Drive.NEXT_AIM_MODE_INPUT, RobotConfig.Drive.PREV_AIM_MODE_INPUT);
             aimMode.cycle(aimModeDir);
             if (!robot.pinpoint.isAvailable()) {
                 aimMode.set(AimMode.MANUAL);
@@ -92,8 +92,8 @@ public class MainTeleOp extends CustomOpMode {
             lastAimMode = aimMode.get();
 
             double turretDir = -1 * gm2.getStickPos(RobotConfig.Drive.AIM_STICK_INPUT);
-            int hoodDir = gm2.getDirectionDown(RobotConfig.Drive.AIM_HOOD_UP_INPUT, RobotConfig.Drive.AIM_HOOD_DOWN_INPUT);
-            int rpmDir = gm2.getDirectionJustDown(RobotConfig.Drive.AIM_INC_RPM_INPUT, RobotConfig.Drive.AIM_DEC_RPM_INPUT);
+            int hoodDir = gm2.getDirectionPressed(RobotConfig.Drive.AIM_HOOD_UP_INPUT, RobotConfig.Drive.AIM_HOOD_DOWN_INPUT);
+            int rpmDir = gm2.getDirectionJustPressed(RobotConfig.Drive.AIM_INC_RPM_INPUT, RobotConfig.Drive.AIM_DEC_RPM_INPUT);
             switch (aimMode.get()) {
                 case MANUAL: {
                     robot.turret.resetAutoAim();
@@ -182,7 +182,7 @@ public class MainTeleOp extends CustomOpMode {
             if (gm1.isJustPressed(RobotConfig.Drive.TOGGLE_FLOWER_INTAKE_INPUT))
                 robot.intake.toggleFlowerIntake();
 
-            int intakeDir = gm2.getDirectionDown(RobotConfig.Drive.INTAKE_IN_INPUT, RobotConfig.Drive.INTAKE_OUT_INPUT);
+            int intakeDir = gm2.getDirectionPressed(RobotConfig.Drive.INTAKE_IN_INPUT, RobotConfig.Drive.INTAKE_OUT_INPUT);
             robot.intake.setPower(intakeDir * RobotConfig.Intake.POWER);
 
             logger.debug(

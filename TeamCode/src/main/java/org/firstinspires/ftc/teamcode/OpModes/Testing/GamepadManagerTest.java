@@ -64,23 +64,23 @@ public class GamepadManagerTest extends OpMode {
         // Directional inputs
         telemetry.addLine("--- Directions ---");
         telemetry.addData("D-Pad X",
-                manager.getDirectionDown(
+                manager.getDirectionPressed(
                         GamepadInput.DpadRight,
                         GamepadInput.DpadLeft
                 ));
         telemetry.addData("D-Pad Y",
-                manager.getDirectionDown(
+                manager.getDirectionPressed(
                         GamepadInput.DpadUp,
                         GamepadInput.DpadDown
                 ));
 
         telemetry.addData("D-Pad X Just Down",
-                manager.getDirectionJustDown(
+                manager.getDirectionJustPressed(
                         GamepadInput.DpadRight,
                         GamepadInput.DpadLeft
                 ));
         telemetry.addData("D-Pad Y Just Down",
-                manager.getDirectionJustDown(
+                manager.getDirectionJustPressed(
                         GamepadInput.DpadUp,
                         GamepadInput.DpadDown
                 ));

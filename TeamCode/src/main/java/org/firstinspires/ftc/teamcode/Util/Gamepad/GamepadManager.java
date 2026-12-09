@@ -23,7 +23,7 @@ public class GamepadManager {
     }
 
     public boolean isJustPressed(GamepadInput input) {
-        return isPressed(input) && !wasDown(input);
+        return isPressed(input) && !wasPressed(input);
     }
 
     public boolean isReleased(GamepadInput input) {
@@ -31,18 +31,18 @@ public class GamepadManager {
     }
 
     public boolean isJustReleased(GamepadInput input) {
-        return !isPressed(input) && wasDown(input);
+        return !isPressed(input) && wasPressed(input);
     }
 
-    private boolean wasDown(GamepadInput input) {
+    private boolean wasPressed(GamepadInput input) {
         return isDigital(input) && previousButtons.get(input.ordinal());
     }
 
-    public int getDirectionDown(GamepadInput positive, GamepadInput negative) {
+    public int getDirectionPressed(GamepadInput positive, GamepadInput negative) {
         return (isPressed(positive) ? 1 : 0) - (isPressed(negative) ? 1 : 0);
     }
 
-    public int getDirectionJustDown(GamepadInput positive, GamepadInput negative) {
+    public int getDirectionJustPressed(GamepadInput positive, GamepadInput negative) {
         return (isJustPressed(positive) ? 1 : 0) - (isJustPressed(negative) ? 1 : 0);
     }
 
