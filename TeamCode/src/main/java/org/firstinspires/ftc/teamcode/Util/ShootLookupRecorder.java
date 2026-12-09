@@ -16,6 +16,8 @@ public class ShootLookupRecorder {
     public static double MIN_SHOOT_RPM = 500.0;
     public static long SHOT_COOLDOWN_MS = 500;
 
+    public static double[][] RECORDED_SHOOT_TABLE = new double[20][5];
+
     public static class ShotEntry {
         public final double distance;
         public final double robotX;
@@ -69,18 +71,13 @@ public class ShootLookupRecorder {
         prevRpm = currentRpm;
     }
 
-    /**
-     * Saves the pending shot entry into the first empty row of
-     * {@link TurretConfig#RECORDED_SHOOT_TABLE}.
-     * @return true if a pending entry was saved, false if nothing was pending or table is full.
-     */
     public boolean savePending() {
         if (pendingEntry == null) {
             return false;
         }
 
-        for (int i = 0; i < TurretConfig.RECORDED_SHOOT_TABLE.length; i++) {
-            double[] row = TurretConfig.RECORDED_SHOOT_TABLE[i];
+        for (int i = 0; i < RECORDED_SHOOT_TABLE.length; i++) {
+            double[] row = RECORDED_SHOOT_TABLE[i];
             if (isRowEmpty(row)) {
                 row[0] = pendingEntry.distance;
                 row[1] = pendingEntry.robotX;
