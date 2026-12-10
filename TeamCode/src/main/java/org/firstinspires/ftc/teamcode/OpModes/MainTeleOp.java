@@ -168,10 +168,10 @@ public class MainTeleOp extends CustomOpMode {
                     rx,
                     ry
             );
-            if (gm2.isJustPressed(GamepadInput.RightBumper)) {
+            if (gm2.isJustPressed(GamepadInput.A)) {
                 shootLookupRecorder.savePending();
             }
-            if (gm2.isJustPressed(GamepadInput.LeftBumper)) {
+            if (gm2.isJustPressed(GamepadInput.X)) {
                 shootLookupRecorder.discardPending();
             }
             shootLookupRecorder.logToPanels(logger);
