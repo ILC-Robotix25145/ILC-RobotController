@@ -43,13 +43,13 @@ public class Constants {
 
     public static ForesightConfig foresightConfig = new ForesightConfig(
             c -> {
-                c.maxBrakingPower.set(0.12);
-                c.maxVelocityConstraint.set(45.0);
+                c.maxBrakingPower.set(0.35);
+                c.maxVelocityConstraint.set(40.0);
 
                 Controller primaryTranslationalForward = Controller.proportional(0.2867508051835807);
-                Controller secondaryTranslationalForward = Controller.proportional(0.10594676039270322);
+                Controller secondaryTranslationalForward = Controller.proportional(0.07);
                 Controller primaryTranslationalLateral = Controller.proportional(0.43405146324218896);
-                Controller secondaryTranslationalLateral = Controller.proportional(0.16037041759928627);
+                Controller secondaryTranslationalLateral = Controller.proportional(0.11);
 
                 c.forwardTranslational.set(Controller.piecewise(secondaryTranslationalForward).put(2.5, primaryTranslationalForward));
                 c.strafeTranslational.set(Controller.piecewise(secondaryTranslationalLateral).put(2.5, primaryTranslationalLateral));

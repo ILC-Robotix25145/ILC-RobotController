@@ -62,7 +62,7 @@ public class MainTeleOp extends CustomOpMode {
 
         logger.debug(
                 "Chassis: x=%.2f y=%.2f rotation=%.2f driveMode=%s",
-                inputX, inputY, inputRotation, driveMode.toString()
+                inputX, inputY, inputRotation, driveMode.get().toString()
         );
 
         if (robot.pinpoint.isAvailable()) {
@@ -134,7 +134,7 @@ public class MainTeleOp extends CustomOpMode {
                     "Turret Rotation: ticks=%d angle=%.2f° aimMode=%s",
                     robot.turret.getRotationTicks(),
                     robot.turret.getTurretAngleDeg(),
-                    aimMode.toString()
+                    aimMode.get().toString()
             );
 
             logger.debug(
