@@ -27,8 +27,8 @@ public class ConfigMode extends LinearOpMode {
             menu.update();
             menu.draw();
             telemetry.update();
-            pad1.update();
-            pad2.update();
+            pad1.update(gamepad1);
+            pad2.update(gamepad2);
 
             sleep(20);
         }

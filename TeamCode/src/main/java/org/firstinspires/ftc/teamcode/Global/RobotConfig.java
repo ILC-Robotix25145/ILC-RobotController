@@ -187,6 +187,8 @@ public final class RobotConfig {
     @Configurable
     public static final class Auto {
         public static boolean SHOULD_PARK = true;
+        public static double TOLERANCE_RPM = 40;
+        public static double SHOOT_TIME = 5000;
     }
 
     public static void logShortInfo(Logger logger) {
