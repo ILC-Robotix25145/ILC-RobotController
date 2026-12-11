@@ -5,14 +5,13 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 import java.util.BitSet;
 
 public class GamepadManager {
-    private final Gamepad gamepad;
+    private Gamepad gamepad;
 
     private final BitSet currentButtons;
     private final BitSet previousButtons;
 
     public GamepadManager(Gamepad gamepad) {
         this.gamepad = gamepad;
-
         currentButtons = new BitSet(GamepadInput.values().length);
         previousButtons = new BitSet(GamepadInput.values().length);
     }
@@ -89,7 +88,8 @@ public class GamepadManager {
         }
     }
 
-    public void update() {
+    public void update(Gamepad gamepad) {
+        this.gamepad = gamepad;
         previousButtons.clear();
         previousButtons.or(currentButtons);
 

@@ -30,8 +30,8 @@ public class GamepadManagerTest extends OpMode {
         displayGamepad("GAMEPAD 2", gamepad2Manager);
         telemetry.update();
 
-        gamepad1Manager.update();
-        gamepad2Manager.update();
+        gamepad1Manager.update(gamepad1);
+        gamepad2Manager.update(gamepad2);
     }
 
     private void displayGamepad(String name, org.firstinspires.ftc.teamcode.Util.Gamepad.GamepadManager manager) {
