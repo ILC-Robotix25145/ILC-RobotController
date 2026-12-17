@@ -39,7 +39,8 @@ public class NetSubsystem extends Subsystem {
         if (!isAvailable())
             return;
 
-        if (position == RobotConfig.Net.NET_OFF)
+        boolean isOff = Math.abs(position - RobotConfig.Net.NET_OFF) < 1e-6;
+        if (isOff)
             on();
         else
             off();
@@ -61,8 +62,6 @@ public class NetSubsystem extends Subsystem {
     }
 
     public double getPosition() {
-        if (!isAvailable())
-            return 0.0;
         return position;
     }
 }

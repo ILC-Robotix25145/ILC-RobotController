@@ -44,8 +44,8 @@ public class IntakeSubsystem extends Subsystem {
 
     @Override
     public void onStop() {
-        ballIntakePower = 0.0;
-        ballIntakeMotor.setPower(0);
+        ballIntakePower = RobotConfig.Intake.BALL_INTAKE_OFF;
+        ballIntakeMotor.setPower(ballIntakePower);
 
         flowerIntakePosition = RobotConfig.Intake.FLOWER_COMPACT;
         flowerIntake.setPosition(flowerIntakePosition);
@@ -56,6 +56,7 @@ public class IntakeSubsystem extends Subsystem {
         if (!isAvailable())
             return;
 
+        boolean isOn = Math.abs(ballIntakePower - RobotConfig.Intake.BALL_INTAKE_OFF) < 1e-6;
         if (ballIntakePower == 0)
             ballIntakeOn();
         else
@@ -81,7 +82,7 @@ public class IntakeSubsystem extends Subsystem {
     }
 
     public void setBallIntakeDir(int newDir) {
-        if (newDir == 0)
+        if (!isAvailable() || newDir == 0)
             return;
 
         ballIntakeDir = Integer.signum(newDir);
@@ -92,18 +93,28 @@ public class IntakeSubsystem extends Subsystem {
         if (!isAvailable())
             return;
 
-        boolean isOn = Math.abs(flowerIntakePosition - RobotConfig.Intake.FLOWER_ON) < 0.001;
-        setFlowerIntakePosition(isOn ? RobotConfig.Intake.FLOWER_OFF : RobotConfig.Intake.FLOWER_ON);
+        boolean isOn = Math.abs(flowerIntakePosition - RobotConfig.Intake.FLOWER_ON) < 1e-6;
+        if (isOn)
+            flowerIntakeOff();
+        else
+            flowerIntakeOn();
+    }
+
+    public void flowerIntakeOn() {
+        if (!isAvailable())
+            return;
+
+        flowerIntakePosition = RobotConfig.Intake.FLOWER_ON;
+    }
+
+    public void flowerIntakeOff() {
+        if (!isAvailable())
+            return;
+
+        flowerIntakePosition = RobotConfig.Intake.FLOWER_OFF;
     }
 
     public double getFlowerIntakePosition() {
         return flowerIntakePosition;
-    }
-
-    public void setFlowerIntakePosition(double newPos) {
-        if (!isAvailable())
-            return;
-
-        flowerIntakePosition = Algebra.clamp(0.0, 1.0, newPos);
     }
 }

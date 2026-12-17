@@ -153,7 +153,9 @@ public final class RobotConfig {
 
     @Configurable
     public static final class Intake {
+        public static double BALL_INTAKE_OFF = 0.0;
         public static double BALL_INTAKE_ON = 1.0;
+
         public static double FLOWER_ON = 0.0;
         public static double FLOWER_OFF = 0.8;
         public static double FLOWER_COMPACT = 1.0;
