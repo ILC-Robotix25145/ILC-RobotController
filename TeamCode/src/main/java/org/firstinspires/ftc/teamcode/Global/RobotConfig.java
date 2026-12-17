@@ -167,32 +167,32 @@ public final class RobotConfig {
 
     @Configurable
     public static final class Drive {
-        public static double SLOW_SPEED = 0.3;
-        public static double NORMAL_SPEED = 1.0;
+        public static double SPEED_SLOW = 0.3;
+        public static double SPEED_NORMAL = 1.0;
 
-        public static double TURRET_ADJUSTMENT_STEP = 0.5;
-        public static double HOOD_ADJUSTMENT_STEP = 0.01;
-        public static int RPM_ADJUSTMENT_STEP = 100;
+        public static double STEP_TURRET_ADJUSTMENT = 0.5;
+        public static double STEP_HOOD_ADJUSTMENT = 0.01;
+        public static int STEP_RPM_ADJUSTMENT = 100;
 
-        public static GamepadInput TOGGLE_DRIVE_MODE_INPUT = GamepadInput.Guide;
-        public static GamepadInput TOGGLE_SLOW_INPUT = GamepadInput.X;
-        public static GamepadInput X_STICK_INPUT = GamepadInput.LeftStickX;
-        public static GamepadInput Y_STICK_INPUT = GamepadInput.LeftStickY;
-        public static GamepadInput ROTATION_STICK_INPUT = GamepadInput.RightStickX;
+        public static GamepadInput INPUT_TOGGLE_DRIVE_MODE = GamepadInput.Guide;
+        public static GamepadInput INPUT_TOGGLE_SLOW = GamepadInput.X;
+        public static GamepadInput INPUT_X_STICK = GamepadInput.LeftStickX;
+        public static GamepadInput INPUT_Y_STICK = GamepadInput.LeftStickY;
+        public static GamepadInput INPUT_ROTATION_STICK = GamepadInput.RightStickX;
 
-        public static GamepadInput PREV_AIM_MODE_INPUT = GamepadInput.LeftBumper;
-        public static GamepadInput NEXT_AIM_MODE_INPUT = GamepadInput.RightBumper;
+        public static GamepadInput INPUT_PREV_AIM_MODE = GamepadInput.LeftBumper;
+        public static GamepadInput INPUT_NEXT_AIM_MODE = GamepadInput.RightBumper;
         public static GamepadInput AIM_STICK_INPUT = GamepadInput.LeftStickX;
-        public static GamepadInput AIM_HOOD_UP_INPUT = GamepadInput.DpadUp;
-        public static GamepadInput AIM_HOOD_DOWN_INPUT = GamepadInput.DpadDown;
-        public static GamepadInput AIM_INC_RPM_INPUT = GamepadInput.DpadRight;
-        public static GamepadInput AIM_DEC_RPM_INPUT = GamepadInput.DpadLeft;
+        public static GamepadInput INPUT_AIM_HOOD_UP = GamepadInput.DpadUp;
+        public static GamepadInput INPUT_AIM_HOOD_DOWN = GamepadInput.DpadDown;
+        public static GamepadInput INPUT_AIM_INC_RPM = GamepadInput.DpadRight;
+        public static GamepadInput INPUT_AIM_DEC_RPM = GamepadInput.DpadLeft;
 
-        public static GamepadInput TOGGLE_NET_INPUT = GamepadInput.X;
+        public static GamepadInput INPUT_TOGGLE_NET = GamepadInput.X;
 
-        public static GamepadInput INTAKE_IN_INPUT = GamepadInput.RightTrigger;
-        public static GamepadInput INTAKE_OUT_INPUT = GamepadInput.LeftTrigger;
-        public static GamepadInput TOGGLE_FLOWER_INTAKE_INPUT = GamepadInput.Y;
+        public static GamepadInput INPUT_INTAKE_IN = GamepadInput.RightTrigger;
+        public static GamepadInput INPUT_INTAKE_OUT = GamepadInput.LeftTrigger;
+        public static GamepadInput INPUT_TOGGLE_FLOWER_INTAKE = GamepadInput.Y;
     }
 
     @Configurable
