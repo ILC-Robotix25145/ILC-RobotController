@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.teamcode.Robot.Subsystems.ChassisSubsystem;
 import org.firstinspires.ftc.teamcode.Robot.Subsystems.IntakeSubsystem;
+import org.firstinspires.ftc.teamcode.Robot.Subsystems.NetSubsystem;
 import org.firstinspires.ftc.teamcode.Robot.Subsystems.PinpointSubsystem;
 import org.firstinspires.ftc.teamcode.Robot.Subsystems.Subsystem;
 import org.firstinspires.ftc.teamcode.Robot.Subsystems.TurretSubsystem;
@@ -17,6 +18,7 @@ public class Robot {
     public final IntakeSubsystem intake;
     public final TurretSubsystem turret;
     public final PinpointSubsystem pinpoint;
+    public final NetSubsystem net;
 
     private final List<Subsystem> subsystems;
 
@@ -25,12 +27,14 @@ public class Robot {
         chassis = new ChassisSubsystem(hardwareMap, logger);
         intake = new IntakeSubsystem(hardwareMap, logger);
         turret = new TurretSubsystem(hardwareMap, logger);
+        net = new NetSubsystem(hardwareMap, logger);
 
         subsystems = Arrays.asList(
                 pinpoint,
                 chassis,
                 intake,
-                turret
+                turret,
+                net
         );
     }
 

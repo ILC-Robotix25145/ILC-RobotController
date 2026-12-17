@@ -85,6 +85,9 @@ public final class RobotConfig {
         public static String INTAKE_MOTOR = "intake";
         public static String FLOWER_INTAKE_SERVO = "flowerIntake";
 
+        public static String NET_LEFT_SERVO = "netLeft";
+        public static String NET_RIGHT_SERVO = "netRight";
+
         public static String TURRET_MOTOR = "turretMotor";
         public static String TURRET_MOTOR1 = "turretMotor1";
         public static String ROTATION_MOTOR = "rotationMotor";
@@ -157,6 +160,12 @@ public final class RobotConfig {
     }
 
     @Configurable
+    public static final class Net {
+        public static double NET_ON = 1.0;
+        public static double NET_OFF = 0.0;
+    }
+
+    @Configurable
     public static final class Drive {
         public static double SLOW_SPEED = 0.3;
         public static double NORMAL_SPEED = 1.0;
@@ -178,6 +187,8 @@ public final class RobotConfig {
         public static GamepadInput AIM_HOOD_DOWN_INPUT = GamepadInput.DpadDown;
         public static GamepadInput AIM_INC_RPM_INPUT = GamepadInput.DpadRight;
         public static GamepadInput AIM_DEC_RPM_INPUT = GamepadInput.DpadLeft;
+
+        public static GamepadInput TOGGLE_NET_INPUT = GamepadInput.X;
 
         public static GamepadInput INTAKE_IN_INPUT = GamepadInput.RightTrigger;
         public static GamepadInput INTAKE_OUT_INPUT = GamepadInput.LeftTrigger;
