@@ -8,55 +8,86 @@ import org.firstinspires.ftc.teamcode.Util.Logger;
 import org.firstinspires.ftc.teamcode.Global.RobotConfig;
 
 public class IntakeSubsystem extends Subsystem {
-
-    private final DcMotor intakeMotor;
+    private final DcMotor ballIntakeMotor;
     private final Servo flowerIntake;
 
-    private double power = 0.0;
+    private int ballIntakeDir = 1;
+    private double ballIntakePower = 0.0;
     private double flowerIntakePosition = 0.0;
 
     public IntakeSubsystem(HardwareMap hardwareMap, Logger logger) {
         super(hardwareMap, logger);
         logger.infoLine("Initializing Intake subsystem");
-        intakeMotor = getHardware(DcMotor.class, RobotConfig.Hardware.INTAKE_MOTOR);
+        ballIntakeMotor = getHardware(DcMotor.class, RobotConfig.Hardware.INTAKE_MOTOR);
         flowerIntake = getHardware(Servo.class, RobotConfig.Hardware.FLOWER_INTAKE_SERVO);
     }
 
     @Override
     public void onInit() {
-        intakeMotor.setDirection(DcMotor.Direction.FORWARD);
-        intakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        intakeMotor.setPower(0);
+        ballIntakeMotor.setDirection(DcMotor.Direction.FORWARD);
+        ballIntakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         flowerIntake.setDirection(Servo.Direction.REVERSE);
     }
 
     @Override
     public void onStart() {
+        ballIntakePower = 0.0;
         flowerIntakePosition = RobotConfig.Intake.FLOWER_ON;
-        flowerIntake.setPosition(flowerIntakePosition);
     }
 
     @Override
     public void onLoop() {
-        intakeMotor.setPower(power);
+        ballIntakeMotor.setPower(ballIntakePower * ballIntakeDir);
         flowerIntake.setPosition(flowerIntakePosition);
     }
 
     @Override
     public void onStop() {
-        power = 0.0;
-        intakeMotor.setPower(0);
-        flowerIntake.setPosition(RobotConfig.Intake.FLOWER_COMPACT);
+        ballIntakePower = 0.0;
+        ballIntakeMotor.setPower(0);
+
+        flowerIntakePosition = RobotConfig.Intake.FLOWER_COMPACT;
+        flowerIntake.setPosition(flowerIntakePosition);
     }
 
-    public void toggle() {
+    // Ball
+    public void toggleBallIntake() {
         if (!isAvailable())
             return;
 
-        setPower(power != 0.0 ? 0.0 : RobotConfig.Intake.POWER);
+        if (ballIntakePower == 0)
+            ballIntakeOn();
+        else
+            ballIntakeOff();
     }
 
+    public void ballIntakeOn() {
+        if (!isAvailable())
+            return;
+
+        ballIntakePower = RobotConfig.Intake.BALL_INTAKE_ON;
+    }
+
+    public void ballIntakeOff() {
+        if (!isAvailable())
+            return;
+
+        ballIntakePower = 0.0;
+    }
+
+    public double getBallIntakePower() {
+        return ballIntakePower;
+    }
+
+    public void setBallIntakeDir(int newDir) {
+        if (newDir == 0)
+            return;
+
+        ballIntakeDir = Integer.signum(newDir);
+    }
+
+    // Flower
     public void toggleFlowerIntake() {
         if (!isAvailable())
             return;
@@ -74,13 +105,5 @@ public class IntakeSubsystem extends Subsystem {
             return;
 
         flowerIntakePosition = Algebra.clamp(0.0, 1.0, newPos);
-    }
-
-    public double getPower() {
-        return power;
-    }
-
-    public void setPower(double newPower) {
-        power = Algebra.clamp(-1.0, 1.0, newPower);
     }
 }

@@ -109,15 +109,15 @@ public final class RobotConfig {
         public static double MIN_ANGLE_DEG = -80.0;
         public static double MAX_ANGLE_DEG = 80.0;
 
-        public static double TURRET_TICKS_PER_REV = 1860.0;
+        public static double TURRET_TICKS_PER_REV = 810;
 
         public static double TICKS_PER_MOTOR_REV = 28.0;
         public static double FLYWHEEL_GEAR_RATIO = 1.0;
 
         public static double FLYWHEEL_MAX_TPS = 2300.0;
 
-        public static double HOOD_CENTER = 0.5;
-        public static double HOOD_RANGE = 0.08;
+        public static double HOOD_CENTER = 0.65;
+        public static double HOOD_RANGE = 0.7;
 
         public static double[][] SHOOT_TABLE = {
                 {36.37, 52.14, 117.97, 0.510, 3300},
@@ -153,7 +153,7 @@ public final class RobotConfig {
 
     @Configurable
     public static final class Intake {
-        public static double POWER = 1.0;
+        public static double BALL_INTAKE_ON = 1.0;
         public static double FLOWER_ON = 0.0;
         public static double FLOWER_OFF = 0.8;
         public static double FLOWER_COMPACT = 1.0;
@@ -171,7 +171,7 @@ public final class RobotConfig {
         public static double SPEED_NORMAL = 1.0;
 
         public static double STEP_TURRET_ADJUSTMENT = 0.5;
-        public static double STEP_HOOD_ADJUSTMENT = 0.01;
+        public static double STEP_HOOD_ADJUSTMENT = 0.07;
         public static int STEP_RPM_ADJUSTMENT = 100;
 
         public static GamepadInput INPUT_TOGGLE_DRIVE_MODE = GamepadInput.Guide;

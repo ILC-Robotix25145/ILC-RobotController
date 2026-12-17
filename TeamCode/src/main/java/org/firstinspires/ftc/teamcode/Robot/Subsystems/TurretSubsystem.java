@@ -52,7 +52,7 @@ public class TurretSubsystem extends Subsystem {
         rotationMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         rotationMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-        hoodServo.setDirection(Servo.Direction.FORWARD);
+        hoodServo.setDirection(Servo.Direction.REVERSE);
         setHoodPosition(hoodPosition);
     }
 
@@ -206,9 +206,7 @@ public class TurretSubsystem extends Subsystem {
     }
 
     // Hood
-
-
-    private double hoodPosition = 0.0;
+    private double hoodPosition = RobotConfig.Turret.HOOD_CENTER;
 
     public double getHoodPosition() {
         return hoodPosition;

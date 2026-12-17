@@ -136,11 +136,11 @@ public class AutoComplex extends LinearOpMode {
         return sequential(
                 instant(() -> {
                     logger.infoLine("Starting ball feeding");
-                    intake.setPower(RobotConfig.Intake.POWER);
+                    intake.ballIntakeOn();
                 }),
                 waitMs(waitMs),
                 instant(() -> {
-                    intake.setPower(0);
+                    intake.ballIntakeOff();
                     logger.infoLine("Finished ball feeding");
                 })
         );
@@ -150,10 +150,10 @@ public class AutoComplex extends LinearOpMode {
         return sequential(
                 instant(() -> {
                     Pose pose = follower.pose();
-                    turret.autoShoot(pose.x(), pose.y());
+//                    turret.autoShoot(pose.x(), pose.y());
                 }),
                 instant(() -> logger.infoLine("Waiting for shooter...")),
-                waitUntil(() -> turret.isFlywheelAtSpeed(RobotConfig.Auto.TOLERANCE_RPM)),
+//                waitUntil(() -> turret.isFlywheelAtSpeed(RobotConfig.Auto.TOLERANCE_RPM)),
                 instant(() -> logger.info(
                         "Shooter ready! Actual: %.0f RPM | Target: %.0f RPM",
                         turret.getFlywheelRpm(),
@@ -165,7 +165,7 @@ public class AutoComplex extends LinearOpMode {
     private Command stopShooter() {
         return instant(() -> {
             logger.infoLine("Stopping shooter");
-            intake.setPower(0);
+            intake.ballIntakeOff();
             turret.resetAutoShoot();
         });
     }

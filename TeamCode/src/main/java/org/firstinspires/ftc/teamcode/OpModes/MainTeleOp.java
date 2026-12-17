@@ -8,13 +8,9 @@ import org.firstinspires.ftc.teamcode.Util.EnumCycler;
 import org.firstinspires.ftc.teamcode.Util.Gamepad.GamepadInput;
 import org.firstinspires.ftc.teamcode.Util.ShootLookupRecorder;
 import org.firstinspires.ftc.teamcode.Global.World;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 @TeleOp(name = "Main TeleOp")
 public class MainTeleOp extends CustomOpMode {
-
-    private static final Logger log = LoggerFactory.getLogger(MainTeleOp.class);
     boolean slow = false;
 
     enum DriveMode { ROBOT_CENTRIC, FIELD_CENTRIC }
@@ -186,11 +182,16 @@ public class MainTeleOp extends CustomOpMode {
                 robot.intake.toggleFlowerIntake();
 
             int intakeDir = gm2.getDirectionPressed(RobotConfig.Drive.INPUT_INTAKE_IN, RobotConfig.Drive.INPUT_INTAKE_OUT);
-            robot.intake.setPower(intakeDir * RobotConfig.Intake.POWER);
+            if (intakeDir != 0) {
+                robot.intake.setBallIntakeDir(intakeDir);
+                robot.intake.ballIntakeOn();
+            } else {
+                robot.intake.ballIntakeOff();
+            }
 
             logger.debug(
                     "Intake: power=%.2f flowerPosition=%.2f",
-                    robot.intake.getPower(),
+                    robot.intake.getBallIntakePower(),
                     robot.intake.getFlowerIntakePosition()
             );
         }
