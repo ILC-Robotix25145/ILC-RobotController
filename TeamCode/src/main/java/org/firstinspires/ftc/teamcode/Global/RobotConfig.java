@@ -76,7 +76,7 @@ public final class RobotConfig {
     }
 
     @Configurable
-    public static final class Motors {
+    public static final class Hardware {
         public static String FRONT_LEFT = "frontLeft";
         public static String BACK_LEFT = "backLeft";
         public static String FRONT_RIGHT = "frontRight";

@@ -14,10 +14,10 @@ public class TeleOpRobotCentric extends LinearOpMode {
     @Override
     public void runOpMode() {
 
-        DcMotor frontLeft = hardwareMap.get(DcMotor.class, RobotConfig.Motors.FRONT_LEFT);
-        DcMotor backLeft = hardwareMap.get(DcMotor.class, RobotConfig.Motors.BACK_LEFT);
-        DcMotor frontRight = hardwareMap.get(DcMotor.class, RobotConfig.Motors.FRONT_RIGHT);
-        DcMotor backRight = hardwareMap.get(DcMotor.class, RobotConfig.Motors.BACK_RIGHT);
+        DcMotor frontLeft = hardwareMap.get(DcMotor.class, RobotConfig.Hardware.FRONT_LEFT);
+        DcMotor backLeft = hardwareMap.get(DcMotor.class, RobotConfig.Hardware.BACK_LEFT);
+        DcMotor frontRight = hardwareMap.get(DcMotor.class, RobotConfig.Hardware.FRONT_RIGHT);
+        DcMotor backRight = hardwareMap.get(DcMotor.class, RobotConfig.Hardware.BACK_RIGHT);
 
         frontLeft.setDirection(DcMotor.Direction.REVERSE);
         backLeft.setDirection(DcMotor.Direction.REVERSE);

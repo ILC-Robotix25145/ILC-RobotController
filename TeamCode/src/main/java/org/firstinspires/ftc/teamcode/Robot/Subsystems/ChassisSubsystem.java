@@ -22,10 +22,10 @@ public class ChassisSubsystem extends Subsystem {
     public ChassisSubsystem(HardwareMap hardwareMap, Logger logger) {
         super(hardwareMap, logger);
         logger.infoLine("Initializing Chassis subsystem");
-        frontLeft = getHardware(DcMotorEx.class, RobotConfig.Motors.FRONT_LEFT);
-        backLeft = getHardware(DcMotorEx.class, RobotConfig.Motors.BACK_LEFT);
-        frontRight = getHardware(DcMotorEx.class, RobotConfig.Motors.FRONT_RIGHT);
-        backRight = getHardware(DcMotorEx.class, RobotConfig.Motors.BACK_RIGHT);
+        frontLeft = getHardware(DcMotorEx.class, RobotConfig.Hardware.FRONT_LEFT);
+        backLeft = getHardware(DcMotorEx.class, RobotConfig.Hardware.BACK_LEFT);
+        frontRight = getHardware(DcMotorEx.class, RobotConfig.Hardware.FRONT_RIGHT);
+        backRight = getHardware(DcMotorEx.class, RobotConfig.Hardware.BACK_RIGHT);
     }
 
     @Override

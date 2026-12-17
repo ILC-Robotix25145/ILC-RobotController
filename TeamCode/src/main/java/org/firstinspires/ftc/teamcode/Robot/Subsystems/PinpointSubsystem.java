@@ -14,7 +14,7 @@ public class PinpointSubsystem extends Subsystem {
 
     public PinpointSubsystem(HardwareMap hardwareMap, Logger logger) {
         super(hardwareMap, logger, Requirement.OPTIONAL);
-        pinpoint = getHardware(GoBildaPinpointDriver.class, RobotConfig.Motors.PINPOINT);
+        pinpoint = getHardware(GoBildaPinpointDriver.class, RobotConfig.Hardware.PINPOINT);
     }
 
     @Override

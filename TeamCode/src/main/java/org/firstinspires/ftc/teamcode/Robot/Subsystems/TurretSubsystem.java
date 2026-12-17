@@ -1,7 +1,6 @@
 package org.firstinspires.ftc.teamcode.Robot.Subsystems;
 
 import static org.firstinspires.ftc.teamcode.Global.RobotConfig.Turret.FLYWHEEL_MAX_TPS;
-import static org.firstinspires.ftc.teamcode.Global.RobotConfig.Turret.HOOD_CENTER;
 
 import com.bylazar.configurables.annotations.Configurable;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -26,10 +25,10 @@ public class TurretSubsystem extends Subsystem {
     public TurretSubsystem(HardwareMap hardwareMap, Logger logger) {
         super(hardwareMap, logger, Requirement.OPTIONAL);
         logger.infoLine("Initializing Turret Subsystem");
-        flywheelMotor1 = getHardware(DcMotorEx.class, RobotConfig.Motors.TURRET_MOTOR);
-        flywheelMotor2 = getHardware(DcMotorEx.class, RobotConfig.Motors.TURRET_MOTOR1);
-        rotationMotor = getHardware(DcMotorEx.class, RobotConfig.Motors.ROTATION_MOTOR);
-        hoodServo = getHardware(Servo.class, RobotConfig.Motors.HOOD_SERVO);
+        flywheelMotor1 = getHardware(DcMotorEx.class, RobotConfig.Hardware.TURRET_MOTOR);
+        flywheelMotor2 = getHardware(DcMotorEx.class, RobotConfig.Hardware.TURRET_MOTOR1);
+        rotationMotor = getHardware(DcMotorEx.class, RobotConfig.Hardware.ROTATION_MOTOR);
+        hoodServo = getHardware(Servo.class, RobotConfig.Hardware.HOOD_SERVO);
     }
 
     @Override

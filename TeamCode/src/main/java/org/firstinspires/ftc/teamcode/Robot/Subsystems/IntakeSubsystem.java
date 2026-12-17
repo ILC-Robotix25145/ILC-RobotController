@@ -18,8 +18,8 @@ public class IntakeSubsystem extends Subsystem {
     public IntakeSubsystem(HardwareMap hardwareMap, Logger logger) {
         super(hardwareMap, logger);
         logger.infoLine("Initializing Intake subsystem");
-        intakeMotor = getHardware(DcMotor.class, RobotConfig.Motors.INTAKE_MOTOR);
-        flowerIntake = getHardware(Servo.class, RobotConfig.Motors.FLOWER_INTAKE_SERVO);
+        intakeMotor = getHardware(DcMotor.class, RobotConfig.Hardware.INTAKE_MOTOR);
+        flowerIntake = getHardware(Servo.class, RobotConfig.Hardware.FLOWER_INTAKE_SERVO);
     }
 
     @Override

@@ -15,8 +15,8 @@ public class NetSubsystem extends Subsystem {
     public NetSubsystem(HardwareMap hardwareMap, Logger logger) {
         super(hardwareMap, logger, Requirement.OPTIONAL);
         logger.infoLine("Initializing Net Subsystem");
-        leftServo = getHardware(Servo.class, RobotConfig.Motors.NET_LEFT_SERVO);
-        rightServo = getHardware(Servo.class, RobotConfig.Motors.NET_RIGHT_SERVO);
+        leftServo = getHardware(Servo.class, RobotConfig.Hardware.NET_LEFT_SERVO);
+        rightServo = getHardware(Servo.class, RobotConfig.Hardware.NET_RIGHT_SERVO);
     }
 
     @Override
