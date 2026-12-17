@@ -17,33 +17,25 @@ import org.firstinspires.ftc.teamcode.Global.World;
 
 @Configurable
 public class TurretSubsystem extends Subsystem {
-    public final DcMotorEx flywheelMotor1;
-    public final DcMotorEx flywheelMotor2;
+    public final DcMotorEx flywheelMotor;
     private final DcMotorEx rotationMotor;
     private final Servo hoodServo;
 
     public TurretSubsystem(HardwareMap hardwareMap, Logger logger) {
         super(hardwareMap, logger, Requirement.OPTIONAL);
         logger.infoLine("Initializing Turret Subsystem");
-        flywheelMotor1 = getHardware(DcMotorEx.class, RobotConfig.Hardware.TURRET_MOTOR);
-        flywheelMotor2 = getHardware(DcMotorEx.class, RobotConfig.Hardware.TURRET_MOTOR1);
+        flywheelMotor = getHardware(DcMotorEx.class, RobotConfig.Hardware.TURRET_MOTOR);
         rotationMotor = getHardware(DcMotorEx.class, RobotConfig.Hardware.ROTATION_MOTOR);
         hoodServo = getHardware(Servo.class, RobotConfig.Hardware.HOOD_SERVO);
     }
 
     @Override
     public void onInit() {
-        flywheelMotor1.setDirection(DcMotor.Direction.REVERSE);
-        flywheelMotor1.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        flywheelMotor1.setPower(0.0);
-        flywheelMotor1.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        flywheelMotor1.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-
-        flywheelMotor2.setDirection(DcMotor.Direction.FORWARD);
-        flywheelMotor2.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        flywheelMotor2.setPower(0.0);
-        flywheelMotor2.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        flywheelMotor2.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        flywheelMotor.setDirection(DcMotor.Direction.REVERSE);
+        flywheelMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        flywheelMotor.setPower(0.0);
+        flywheelMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        flywheelMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         flywheelPID.setMaxIntegralOuput(0.15);
 
@@ -62,8 +54,7 @@ public class TurretSubsystem extends Subsystem {
         flywheelPID.setPID(RobotConfig.Turret.FLY_KP, RobotConfig.Turret.FLY_KI, RobotConfig.Turret.FLY_KD);
 
         flywheelPower = computeFlywheelPower();
-        flywheelMotor1.setPower(flywheelPower);
-        flywheelMotor2.setPower(flywheelPower);
+        flywheelMotor.setPower(flywheelPower);
         rotationMotor.setPower(rotationSpeed);
     }
 
@@ -72,8 +63,7 @@ public class TurretSubsystem extends Subsystem {
         targetRpm = 0.0;
         flywheelPower = 0.0;
         rotationSpeed = 0.0;
-        flywheelMotor1.setPower(0.0);
-        flywheelMotor2.setPower(0.0);
+        flywheelMotor.setPower(0.0);
         rotationMotor.setPower(0.0);
     }
 
@@ -157,11 +147,7 @@ public class TurretSubsystem extends Subsystem {
 
     // Viteza absoluta in ticks/s
     public double getFlywheelVelocity() {
-        double v1 = Math.abs(flywheelMotor1.getVelocity());
-        double v2 = Math.abs(flywheelMotor2.getVelocity());
-        if (v2 < 0.5 * v1)
-            return v1;
-        return (v1 + v2) / 2.0;
+        return Math.abs(flywheelMotor.getVelocity());
     }
 
     public double getFlywheelRpm() {

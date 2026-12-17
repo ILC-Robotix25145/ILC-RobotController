@@ -89,7 +89,6 @@ public final class RobotConfig {
         public static String NET_RIGHT_SERVO = "netRight";
 
         public static String TURRET_MOTOR = "turretMotor";
-        public static String TURRET_MOTOR1 = "turretMotor1";
         public static String ROTATION_MOTOR = "rotationMotor";
         public static String HOOD_SERVO = "hoodServo";
 
