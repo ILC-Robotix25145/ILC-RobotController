@@ -115,14 +115,20 @@ public class MainAuto extends LinearOpMode {
                     );
                 }
                 case SHOOT_LEAVE_SHOOT_PARK: {
-                    final Pose path1 = poseFactory.of(16, 46, 180);
-                    final Pose path1Control1 = poseFactory.of(57, 40, 0);
-                    final Pose point2Start = poseFactory.of(16, 46, 180);
-                    final Pose point2 = poseFactory.of(50, 117, 270);
-                    final Pose point2Control1 = poseFactory.of(20, 100, 0);
+                    final Pose flower = poseFactory.of(16, 46, 180);
+                    final Pose flowerControl = poseFactory.of(57, 40, 0);
+                    final Pose hiveStart = poseFactory.of(16, 46, 180);
+                    final Pose hive = poseFactory.of(50, 117, 270);
+                    final Pose hiveControl = poseFactory.of(20, 100, 0);
+                    final Pose flower2 = poseFactory.of(47, 125, 90);
+                    final Pose rotateInPlace = poseFactory.of(47, 125, 270);
+                    final Pose park = poseFactory.of(12, 115, 270);
 
-                    final Path goToFlower = Paths.curve(start, path1Control1, path1).linear(start, path1);
-                    final Path goToHive = Paths.curve(point2Start, point2Control1, point2).linear(point2Start, point2);
+                    final Path goToFlower = Paths.curve(start, flowerControl, flower).linear(start, flower);
+                    final Path goToHive = Paths.curve(hiveStart, hiveControl, hive).linear(hiveStart, hive);
+                    final Path goToFlower2 = Paths.line(hive, flower2).constant(flower2);
+                    final Path goRotateInPlace = Paths.line(flower2, rotateInPlace).constant(rotateInPlace);
+                    final Path goToPark = Paths.line(rotateInPlace, park).constant(park);
 
                     return sequential(
                             startShooter(),
@@ -136,8 +142,18 @@ public class MainAuto extends LinearOpMode {
                             loggedFollow("Go To Hive", goToHive),
                             startShooter(),
                             feedBalls(3000),
-                            stopShooter()
+                            stopShooter(),
 
+                            loggedFollow("Go To Flower 2", goToFlower2),
+                            feedBalls(1500),
+
+                            loggedFollow("Rotate in place", goRotateInPlace),
+                            startShooter(),
+                            feedBalls(3000),
+                            stopShooter(),
+
+                            flowerOff(),
+                            loggedFollow("Park", goToPark)
                     );
                 }
             }
@@ -162,14 +178,41 @@ public class MainAuto extends LinearOpMode {
                             startShooter(),
                             feedBalls(3000),
                             stopShooter(),
-                            follow(follower, path)
+                            loggedFollow("Shoot, Leave, Park", path)
                     );
                 }
                 case SHOOT_LEAVE_SHOOT_PARK: {
+                    final Pose path1 = poseFactory.of(30, 23, 90);
+                    final Pose path1Control1 = poseFactory.of(12, 85, 0);
+                    final Pose point2Start = poseFactory.of(30, 23, 90);
+                    final Pose point2 = poseFactory.of(18, 46, 180);
+                    final Pose point3Start = poseFactory.of(18, 46, 180);
+                    final Pose point3 = poseFactory.of(40, 115, 270);
+                    final Pose point4 = poseFactory.of(12, 115, 270);
+
+                    final Path goToHive = Paths.curve(start, path1Control1, path1).linear(start, path1);
+                    final Path goToFlower = Paths.line(point2Start, point2).linear(point2Start, point2);
+                    final Path goToHive2 = Paths.line(point3Start, point3).linear(point3Start, point3);
+                    final Path goToPark = Paths.line(point3, point4).constant(point4);
+
                     return sequential(
+                            flowerOn(),
+                            loggedFollow("Go To Hive", goToHive),
+
                             startShooter(),
                             feedBalls(3000),
-                            stopShooter()
+                            stopShooter(),
+
+                            loggedFollow("Go To Flower", goToFlower),
+                            feedBalls(1500),
+
+                            loggedFollow("Go To Hive 2", goToHive2),
+                            startShooter(),
+                            feedBalls(3000),
+                            stopShooter(),
+
+                            flowerOff(),
+                            loggedFollow("Park", goToPark)
                     );
                 }
             }
