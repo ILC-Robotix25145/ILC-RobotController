@@ -198,9 +198,17 @@ public final class Config {
 
     @Configurable
     public static final class Auto {
+        public enum Routine {
+            LEAVE,
+            LEAVE_PARK,
+            SHOOT_LEAVE_PARK,
+            SHOOT_LEAVE_SHOOT_PARK,
+        }
+
         public static boolean SHOULD_PARK = true;
         public static double TOLERANCE_RPM = 500;
         public static double SHOOT_TIME = 5000;
+        public static Routine ROUTINE = Routine.LEAVE_PARK;
     }
 
     public static void logShortInfo(Logger logger) {

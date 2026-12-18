@@ -44,7 +44,7 @@ public class Constants {
     public static ForesightConfig foresightConfig = new ForesightConfig(
             c -> {
                 c.maxBrakingPower.set(0.35);
-                c.maxVelocityConstraint.set(40.0);
+                c.maxVelocityConstraint.set(60.0);
 
                 Controller primaryTranslationalForward = Controller.proportional(0.2867508051835807);
                 Controller secondaryTranslationalForward = Controller.proportional(0.07);
