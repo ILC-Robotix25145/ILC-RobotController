@@ -4,8 +4,6 @@ import com.bylazar.configurables.annotations.Configurable;
 import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
 
-import org.firstinspires.ftc.teamcode.Global.World;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;

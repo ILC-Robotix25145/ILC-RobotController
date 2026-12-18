@@ -1,13 +1,13 @@
-package org.firstinspires.ftc.teamcode.Global;
+package org.firstinspires.ftc.teamcode.Robot;
 
 import com.bylazar.configurables.annotations.Configurable;
 
-import org.firstinspires.ftc.teamcode.Util.Config.Option;
+import org.firstinspires.ftc.teamcode.Util.ConfigMenu.Option;
 import org.firstinspires.ftc.teamcode.Util.Gamepad.GamepadInput;
 import org.firstinspires.ftc.teamcode.Util.Logger;
 
-public final class RobotConfig {
-    private RobotConfig() {}
+public final class Config {
+    private Config() {}
 
     @Configurable
     public static final class Software {
@@ -167,7 +167,7 @@ public final class RobotConfig {
     }
 
     @Configurable
-    public static final class Drive {
+    public static final class TeleOp {
         public static double SPEED_SLOW = 0.3;
         public static double SPEED_NORMAL = 1.0;
 

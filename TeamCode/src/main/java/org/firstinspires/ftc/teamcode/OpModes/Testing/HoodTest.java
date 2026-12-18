@@ -1,11 +1,10 @@
 package org.firstinspires.ftc.teamcode.OpModes.Testing;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.eventloop.opmode.Utility;
 import com.qualcomm.robotcore.hardware.Servo;
 
-import org.firstinspires.ftc.teamcode.Global.RobotConfig;
+import org.firstinspires.ftc.teamcode.Robot.Config;
 import org.firstinspires.ftc.teamcode.Util.Algebra;
 
 @Utility(name = "Hood Test")
@@ -13,7 +12,7 @@ public class HoodTest extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-        Servo hood = hardwareMap.get(Servo.class, RobotConfig.Hardware.HOOD_SERVO);
+        Servo hood = hardwareMap.get(Servo.class, Config.Hardware.HOOD_SERVO);
         hood.setDirection(Servo.Direction.FORWARD);
 
         double position = 0.0;

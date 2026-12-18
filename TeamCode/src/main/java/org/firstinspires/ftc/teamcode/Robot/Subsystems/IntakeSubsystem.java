@@ -3,9 +3,8 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
-import org.firstinspires.ftc.teamcode.Util.Algebra;
 import org.firstinspires.ftc.teamcode.Util.Logger;
-import org.firstinspires.ftc.teamcode.Global.RobotConfig;
+import org.firstinspires.ftc.teamcode.Robot.Config;
 
 public class IntakeSubsystem extends Subsystem {
     private final DcMotor ballIntakeMotor;
@@ -18,8 +17,8 @@ public class IntakeSubsystem extends Subsystem {
     public IntakeSubsystem(HardwareMap hardwareMap, Logger logger) {
         super(hardwareMap, logger);
         logger.infoLine("Initializing Intake subsystem");
-        ballIntakeMotor = getHardware(DcMotor.class, RobotConfig.Hardware.INTAKE_MOTOR);
-        flowerIntake = getHardware(Servo.class, RobotConfig.Hardware.FLOWER_INTAKE_SERVO);
+        ballIntakeMotor = getHardware(DcMotor.class, Config.Hardware.INTAKE_MOTOR);
+        flowerIntake = getHardware(Servo.class, Config.Hardware.FLOWER_INTAKE_SERVO);
     }
 
     @Override
@@ -33,7 +32,7 @@ public class IntakeSubsystem extends Subsystem {
     @Override
     public void onStart() {
         ballIntakePower = 0.0;
-        flowerIntakePosition = RobotConfig.Intake.FLOWER_ON;
+        flowerIntakePosition = Config.Intake.FLOWER_ON;
     }
 
     @Override
@@ -44,10 +43,10 @@ public class IntakeSubsystem extends Subsystem {
 
     @Override
     public void onStop() {
-        ballIntakePower = RobotConfig.Intake.BALL_INTAKE_OFF;
+        ballIntakePower = Config.Intake.BALL_INTAKE_OFF;
         ballIntakeMotor.setPower(ballIntakePower);
 
-        flowerIntakePosition = RobotConfig.Intake.FLOWER_COMPACT;
+        flowerIntakePosition = Config.Intake.FLOWER_COMPACT;
         flowerIntake.setPosition(flowerIntakePosition);
     }
 
@@ -56,7 +55,7 @@ public class IntakeSubsystem extends Subsystem {
         if (!isAvailable())
             return;
 
-        boolean isOn = Math.abs(ballIntakePower - RobotConfig.Intake.BALL_INTAKE_OFF) < 1e-6;
+        boolean isOn = Math.abs(ballIntakePower - Config.Intake.BALL_INTAKE_OFF) < 1e-6;
         if (ballIntakePower == 0)
             ballIntakeOn();
         else
@@ -67,7 +66,7 @@ public class IntakeSubsystem extends Subsystem {
         if (!isAvailable())
             return;
 
-        ballIntakePower = RobotConfig.Intake.BALL_INTAKE_ON;
+        ballIntakePower = Config.Intake.BALL_INTAKE_ON;
     }
 
     public void ballIntakeOff() {
@@ -93,7 +92,7 @@ public class IntakeSubsystem extends Subsystem {
         if (!isAvailable())
             return;
 
-        boolean isOn = Math.abs(flowerIntakePosition - RobotConfig.Intake.FLOWER_ON) < 1e-6;
+        boolean isOn = Math.abs(flowerIntakePosition - Config.Intake.FLOWER_ON) < 1e-6;
         if (isOn)
             flowerIntakeOff();
         else
@@ -104,14 +103,14 @@ public class IntakeSubsystem extends Subsystem {
         if (!isAvailable())
             return;
 
-        flowerIntakePosition = RobotConfig.Intake.FLOWER_ON;
+        flowerIntakePosition = Config.Intake.FLOWER_ON;
     }
 
     public void flowerIntakeOff() {
         if (!isAvailable())
             return;
 
-        flowerIntakePosition = RobotConfig.Intake.FLOWER_OFF;
+        flowerIntakePosition = Config.Intake.FLOWER_OFF;
     }
 
     public double getFlowerIntakePosition() {

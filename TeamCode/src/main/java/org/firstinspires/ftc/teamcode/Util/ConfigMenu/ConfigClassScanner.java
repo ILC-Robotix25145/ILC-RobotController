@@ -1,9 +1,8 @@
-package org.firstinspires.ftc.teamcode.Util.Config;
+package org.firstinspires.ftc.teamcode.Util.ConfigMenu;
 
 import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
 
 import android.content.Context;
-import android.util.Log;
 
 import java.util.ArrayList;
 import java.util.Enumeration;

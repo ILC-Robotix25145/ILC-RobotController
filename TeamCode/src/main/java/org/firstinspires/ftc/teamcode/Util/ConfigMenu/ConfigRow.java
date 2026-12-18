@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Util.Config;
+package org.firstinspires.ftc.teamcode.Util.ConfigMenu;
 
 import org.firstinspires.ftc.teamcode.Util.Algebra;
 

@@ -2,12 +2,12 @@ package org.firstinspires.ftc.teamcode.OpModes;
 
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.Global.RobotConfig;
+import org.firstinspires.ftc.teamcode.Robot.Config;
 import org.firstinspires.ftc.teamcode.Util.Algebra;
 import org.firstinspires.ftc.teamcode.Util.EnumCycler;
 import org.firstinspires.ftc.teamcode.Util.Gamepad.GamepadInput;
 import org.firstinspires.ftc.teamcode.Util.ShootLookupRecorder;
-import org.firstinspires.ftc.teamcode.Global.World;
+import org.firstinspires.ftc.teamcode.Util.World;
 
 @TeleOp(name = "Main TeleOp")
 public class MainTeleOp extends CustomOpMode {
@@ -26,19 +26,19 @@ public class MainTeleOp extends CustomOpMode {
     @Override
     protected void onLoop() {
         // Chassis
-        if (gm1.isJustPressed(RobotConfig.Drive.INPUT_TOGGLE_DRIVE_MODE))
+        if (gm1.isJustPressed(Config.TeleOp.INPUT_TOGGLE_DRIVE_MODE))
             driveMode.cycle();
 
         if (gm1.isJustPressed(GamepadInput.Back))
             headingOffset = robot.pinpoint.getHeading();
 
-        if (gm1.isJustPressed(RobotConfig.Drive.INPUT_TOGGLE_SLOW))
+        if (gm1.isJustPressed(Config.TeleOp.INPUT_TOGGLE_SLOW))
             slow = !slow;
 
-        double inputY = -gm1.getStickPos(RobotConfig.Drive.INPUT_Y_STICK);
-        double inputX = gm1.getStickPos(RobotConfig.Drive.INPUT_X_STICK);
-        double inputRotation = gm1.getStickPos(RobotConfig.Drive.INPUT_ROTATION_STICK);
-        double speed = slow ? RobotConfig.Drive.SPEED_SLOW : RobotConfig.Drive.SPEED_NORMAL;
+        double inputY = -gm1.getStickPos(Config.TeleOp.INPUT_Y_STICK);
+        double inputX = gm1.getStickPos(Config.TeleOp.INPUT_X_STICK);
+        double inputRotation = gm1.getStickPos(Config.TeleOp.INPUT_ROTATION_STICK);
+        double speed = slow ? Config.TeleOp.SPEED_SLOW : Config.TeleOp.SPEED_NORMAL;
         switch (driveMode.get()) {
             case FIELD_CENTRIC:
                 robot.chassis.driveFieldCentric(
@@ -78,7 +78,7 @@ public class MainTeleOp extends CustomOpMode {
 
         // Turret
         if (robot.turret.isAvailable()) {
-            int aimModeDir = gm2.getDirectionJustPressed(RobotConfig.Drive.INPUT_NEXT_AIM_MODE, RobotConfig.Drive.INPUT_PREV_AIM_MODE);
+            int aimModeDir = gm2.getDirectionJustPressed(Config.TeleOp.INPUT_NEXT_AIM_MODE, Config.TeleOp.INPUT_PREV_AIM_MODE);
             aimMode.cycle(aimModeDir);
             if (!robot.pinpoint.isAvailable()) {
                 aimMode.set(AimMode.MANUAL);
@@ -90,16 +90,16 @@ public class MainTeleOp extends CustomOpMode {
             }
             lastAimMode = aimMode.get();
 
-            double turretDir = -1 * gm2.getStickPos(RobotConfig.Drive.AIM_STICK_INPUT);
-            int hoodDir = gm2.getDirectionPressed(RobotConfig.Drive.INPUT_AIM_HOOD_UP, RobotConfig.Drive.INPUT_AIM_HOOD_DOWN);
-            int rpmDir = gm2.getDirectionJustPressed(RobotConfig.Drive.INPUT_AIM_INC_RPM, RobotConfig.Drive.INPUT_AIM_DEC_RPM);
+            double turretDir = -1 * gm2.getStickPos(Config.TeleOp.AIM_STICK_INPUT);
+            int hoodDir = gm2.getDirectionPressed(Config.TeleOp.INPUT_AIM_HOOD_UP, Config.TeleOp.INPUT_AIM_HOOD_DOWN);
+            int rpmDir = gm2.getDirectionJustPressed(Config.TeleOp.INPUT_AIM_INC_RPM, Config.TeleOp.INPUT_AIM_DEC_RPM);
             switch (aimMode.get()) {
                 case MANUAL: {
                     robot.turret.resetAutoAim();
 
-                    robot.turret.setRotationSpeed(turretDir * RobotConfig.Drive.STEP_TURRET_ADJUSTMENT);
-                    robot.turret.adjustHood(hoodDir * RobotConfig.Drive.STEP_HOOD_ADJUSTMENT);
-                    robot.turret.adjustRpm(rpmDir * RobotConfig.Drive.STEP_RPM_ADJUSTMENT);
+                    robot.turret.setRotationSpeed(turretDir * Config.TeleOp.STEP_TURRET_ADJUSTMENT);
+                    robot.turret.adjustHood(hoodDir * Config.TeleOp.STEP_HOOD_ADJUSTMENT);
+                    robot.turret.adjustRpm(rpmDir * Config.TeleOp.STEP_RPM_ADJUSTMENT);
 
                     break;
                 }
@@ -110,8 +110,8 @@ public class MainTeleOp extends CustomOpMode {
                             robot.pinpoint.getHeading()
                     );
 
-                    robot.turret.adjustHood(hoodDir * RobotConfig.Drive.STEP_HOOD_ADJUSTMENT);
-                    robot.turret.adjustRpm(rpmDir * RobotConfig.Drive.STEP_RPM_ADJUSTMENT);
+                    robot.turret.adjustHood(hoodDir * Config.TeleOp.STEP_HOOD_ADJUSTMENT);
+                    robot.turret.adjustRpm(rpmDir * Config.TeleOp.STEP_RPM_ADJUSTMENT);
 
                     break;
                 }
@@ -170,10 +170,10 @@ public class MainTeleOp extends CustomOpMode {
 
         // Intake
         if (robot.intake.isAvailable()) {
-            if (gm1.isJustPressed(RobotConfig.Drive.INPUT_TOGGLE_FLOWER_INTAKE))
+            if (gm1.isJustPressed(Config.TeleOp.INPUT_TOGGLE_FLOWER_INTAKE))
                 robot.intake.toggleFlowerIntake();
 
-            int intakeDir = gm2.getDirectionPressed(RobotConfig.Drive.INPUT_INTAKE_IN, RobotConfig.Drive.INPUT_INTAKE_OUT);
+            int intakeDir = gm2.getDirectionPressed(Config.TeleOp.INPUT_INTAKE_IN, Config.TeleOp.INPUT_INTAKE_OUT);
             if (intakeDir != 0) {
                 robot.intake.setBallIntakeDir(intakeDir);
                 robot.intake.ballIntakeOn();
@@ -190,7 +190,7 @@ public class MainTeleOp extends CustomOpMode {
 
         // Net
         if (robot.net.isAvailable()) {
-            if (gm2.isJustPressed(RobotConfig.Drive.INPUT_TOGGLE_NET))
+            if (gm2.isJustPressed(Config.TeleOp.INPUT_TOGGLE_NET))
                 robot.net.toggle();
 
             logger.debug(

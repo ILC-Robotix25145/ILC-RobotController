@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.teamcode.Util.Algebra;
 import org.firstinspires.ftc.teamcode.Util.Logger;
-import org.firstinspires.ftc.teamcode.Global.RobotConfig;
+import org.firstinspires.ftc.teamcode.Robot.Config;
 
 public class ChassisSubsystem extends Subsystem {
     private final DcMotorEx frontLeft;
@@ -22,10 +22,10 @@ public class ChassisSubsystem extends Subsystem {
     public ChassisSubsystem(HardwareMap hardwareMap, Logger logger) {
         super(hardwareMap, logger);
         logger.infoLine("Initializing Chassis subsystem");
-        frontLeft = getHardware(DcMotorEx.class, RobotConfig.Hardware.FRONT_LEFT);
-        backLeft = getHardware(DcMotorEx.class, RobotConfig.Hardware.BACK_LEFT);
-        frontRight = getHardware(DcMotorEx.class, RobotConfig.Hardware.FRONT_RIGHT);
-        backRight = getHardware(DcMotorEx.class, RobotConfig.Hardware.BACK_RIGHT);
+        frontLeft = getHardware(DcMotorEx.class, Config.Hardware.FRONT_LEFT);
+        backLeft = getHardware(DcMotorEx.class, Config.Hardware.BACK_LEFT);
+        frontRight = getHardware(DcMotorEx.class, Config.Hardware.FRONT_RIGHT);
+        backRight = getHardware(DcMotorEx.class, Config.Hardware.BACK_RIGHT);
     }
 
     @Override
@@ -66,27 +66,27 @@ public class ChassisSubsystem extends Subsystem {
         if (!isAvailable())
             return;
 
-        y = processInput(y, RobotConfig.Chassis.DRIVE_EXPONENT);
-        x = processInput(x, RobotConfig.Chassis.DRIVE_EXPONENT);
-        rotation = processInput(rotation, RobotConfig.Chassis.ROTATION_EXPONENT) * RobotConfig.Chassis.ROTATION_SCALE;
+        y = processInput(y, Config.Chassis.DRIVE_EXPONENT);
+        x = processInput(x, Config.Chassis.DRIVE_EXPONENT);
+        rotation = processInput(rotation, Config.Chassis.ROTATION_EXPONENT) * Config.Chassis.ROTATION_SCALE;
 
-        setDrivePowers(y, x * RobotConfig.Chassis.STRAFE_MULTIPLIER, rotation, speedMultiplier);
+        setDrivePowers(y, x * Config.Chassis.STRAFE_MULTIPLIER, rotation, speedMultiplier);
     }
 
     public void driveFieldCentric(double y, double x, double rotation, double speedMultiplier, double robotHeading) {
         if (!isAvailable())
             return;
 
-        y = processInput(y, RobotConfig.Chassis.DRIVE_EXPONENT);
-        x = processInput(x, RobotConfig.Chassis.DRIVE_EXPONENT);
-        rotation = processInput(rotation, RobotConfig.Chassis.ROTATION_EXPONENT) * RobotConfig.Chassis.ROTATION_SCALE;
+        y = processInput(y, Config.Chassis.DRIVE_EXPONENT);
+        x = processInput(x, Config.Chassis.DRIVE_EXPONENT);
+        rotation = processInput(rotation, Config.Chassis.ROTATION_EXPONENT) * Config.Chassis.ROTATION_SCALE;
 
         double cos = Math.cos(-robotHeading);
         double sin = Math.sin(-robotHeading);
         double robotX = x * cos - y * sin;
         double robotY = x * sin + y * cos;
 
-        setDrivePowers(robotY, robotX * RobotConfig.Chassis.STRAFE_MULTIPLIER, rotation, speedMultiplier);
+        setDrivePowers(robotY, robotX * Config.Chassis.STRAFE_MULTIPLIER, rotation, speedMultiplier);
     }
 
     private void setDrivePowers(double y, double x, double rotation, double speedMultiplier) {
@@ -111,10 +111,10 @@ public class ChassisSubsystem extends Subsystem {
     }
 
     public double processInput(double value, double exponent) {
-        if (Math.abs(value) < RobotConfig.Chassis.DEADZONE)
+        if (Math.abs(value) < Config.Chassis.DEADZONE)
             return 0.0;
 
-        double scaled = (Math.abs(value) - RobotConfig.Chassis.DEADZONE) / (1.0 - RobotConfig.Chassis.DEADZONE);
+        double scaled = (Math.abs(value) - Config.Chassis.DEADZONE) / (1.0 - Config.Chassis.DEADZONE);
         return Math.copySign(Math.pow(scaled, exponent), value);
     }
 }

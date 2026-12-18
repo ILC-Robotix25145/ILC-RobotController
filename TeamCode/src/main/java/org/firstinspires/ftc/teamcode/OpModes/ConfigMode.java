@@ -3,9 +3,9 @@ package org.firstinspires.ftc.teamcode.OpModes;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.Utility;
 
-import org.firstinspires.ftc.teamcode.Util.Config.ConfigClassScanner;
-import org.firstinspires.ftc.teamcode.Util.Config.ConfigMenu;
-import org.firstinspires.ftc.teamcode.Util.Config.OptionsManager;
+import org.firstinspires.ftc.teamcode.Util.ConfigMenu.ConfigClassScanner;
+import org.firstinspires.ftc.teamcode.Util.ConfigMenu.ConfigMenu;
+import org.firstinspires.ftc.teamcode.Util.ConfigMenu.OptionsManager;
 import org.firstinspires.ftc.teamcode.Util.Gamepad.GamepadManager;
 
 import java.util.List;

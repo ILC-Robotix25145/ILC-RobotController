@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.OpModes;
 
-import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.api.Paths;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
@@ -17,8 +16,8 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.Pedro.Constants;
-import org.firstinspires.ftc.teamcode.Global.RobotConfig;
-import org.firstinspires.ftc.teamcode.Global.World;
+import org.firstinspires.ftc.teamcode.Robot.Config;
+import org.firstinspires.ftc.teamcode.Util.World;
 
 @Autonomous(name = "Main Auto")
 public class MainAuto extends LinearOpMode {
@@ -44,8 +43,8 @@ public class MainAuto extends LinearOpMode {
     private void buildPoses() {
         start = poseFactory.of(World.getStartX(), World.getStartY(), World.getStartHeadingDeg());
 
-        boolean red = RobotConfig.Match.ALLIANCE == RobotConfig.Match.Alliance.RED;
-        boolean close = RobotConfig.Match.START_POSITION == RobotConfig.Match.StartPosition.CLOSE;
+        boolean red = Config.Match.ALLIANCE == Config.Match.Alliance.RED;
+        boolean close = Config.Match.START_POSITION == Config.Match.StartPosition.CLOSE;
 
         if (red) {
             leave = pose(close ? RED_CLOSE_LEAVE : RED_FAR_LEAVE);
@@ -57,7 +56,7 @@ public class MainAuto extends LinearOpMode {
     }
 
     public Command autoRoutine() {
-        if (RobotConfig.Auto.SHOULD_PARK) {
+        if (Config.Auto.SHOULD_PARK) {
             return sequential(
                     follow(follower, leavePath()),
                     follow(follower, parkPath())
@@ -86,8 +85,8 @@ public class MainAuto extends LinearOpMode {
 
             World.saveEndPose(follower.pose().x(), follower.pose().y(), follower.pose().heading());
 
-            telemetry.addData("alliance", RobotConfig.Match.ALLIANCE);
-            telemetry.addData("start", RobotConfig.Match.START_POSITION);
+            telemetry.addData("alliance", Config.Match.ALLIANCE);
+            telemetry.addData("start", Config.Match.START_POSITION);
             telemetry.addData("x", follower.pose().x());
             telemetry.addData("y", follower.pose().y());
             telemetry.addData("heading", follower.pose().heading());

@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.Robot.Subsystems;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
-import org.firstinspires.ftc.teamcode.Global.RobotConfig;
+import org.firstinspires.ftc.teamcode.Robot.Config;
 import org.firstinspires.ftc.teamcode.Util.Logger;
 
 public class NetSubsystem extends Subsystem {
@@ -15,13 +15,13 @@ public class NetSubsystem extends Subsystem {
     public NetSubsystem(HardwareMap hardwareMap, Logger logger) {
         super(hardwareMap, logger, Requirement.OPTIONAL);
         logger.infoLine("Initializing Net Subsystem");
-        leftServo = getHardware(Servo.class, RobotConfig.Hardware.NET_LEFT_SERVO);
-        rightServo = getHardware(Servo.class, RobotConfig.Hardware.NET_RIGHT_SERVO);
+        leftServo = getHardware(Servo.class, Config.Hardware.NET_LEFT_SERVO);
+        rightServo = getHardware(Servo.class, Config.Hardware.NET_RIGHT_SERVO);
     }
 
     @Override
     public void onStart() {
-        position = RobotConfig.Net.NET_OFF;
+        position = Config.Net.NET_OFF;
     }
 
     @Override
@@ -32,14 +32,14 @@ public class NetSubsystem extends Subsystem {
 
     @Override
     public void onStop() {
-        position = RobotConfig.Net.NET_OFF;
+        position = Config.Net.NET_OFF;
     }
 
     public void toggle() {
         if (!isAvailable())
             return;
 
-        boolean isOff = Math.abs(position - RobotConfig.Net.NET_OFF) < 1e-6;
+        boolean isOff = Math.abs(position - Config.Net.NET_OFF) < 1e-6;
         if (isOff)
             on();
         else
@@ -51,14 +51,14 @@ public class NetSubsystem extends Subsystem {
             return;
 
 
-        position = RobotConfig.Net.NET_ON;
+        position = Config.Net.NET_ON;
     }
 
     public void off() {
         if (!isAvailable())
             return;
 
-        position = RobotConfig.Net.NET_OFF;
+        position = Config.Net.NET_OFF;
     }
 
     public double getPosition() {

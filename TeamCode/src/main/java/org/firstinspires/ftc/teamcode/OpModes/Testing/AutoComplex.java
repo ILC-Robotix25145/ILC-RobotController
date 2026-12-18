@@ -11,13 +11,12 @@ import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
-import static com.pedropathing.ivy.commands.Commands.waitUntil;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
-import org.firstinspires.ftc.teamcode.Global.RobotConfig;
+import org.firstinspires.ftc.teamcode.Robot.Config;
 import org.firstinspires.ftc.teamcode.Pedro.Constants;
 import org.firstinspires.ftc.teamcode.Robot.Subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.Robot.Subsystems.TurretSubsystem;
@@ -56,11 +55,11 @@ public class AutoComplex extends LinearOpMode {
 
                 loggedFollow("Hive", goToHivePath()),
                 startShooter(),
-                feedBalls(RobotConfig.Auto.SHOOT_TIME),
+                feedBalls(Config.Auto.SHOOT_TIME),
                 stopShooter(),
 
                 loggedFollow("Park", parkPath()),
-                waitMs(RobotConfig.Auto.SHOOT_TIME),
+                waitMs(Config.Auto.SHOOT_TIME),
 
                 follow(follower, returnToStart())
         );
