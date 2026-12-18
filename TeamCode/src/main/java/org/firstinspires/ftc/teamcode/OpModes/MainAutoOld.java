@@ -19,7 +19,7 @@ import org.firstinspires.ftc.teamcode.Pedro.Constants;
 import org.firstinspires.ftc.teamcode.Robot.Config;
 import org.firstinspires.ftc.teamcode.Util.World;
 
-@Autonomous(name = "Main Auto Old")
+@Autonomous(name = "Old Auto")
 public class MainAutoOld extends LinearOpMode {
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
@@ -56,7 +56,7 @@ public class MainAutoOld extends LinearOpMode {
     }
 
     public Command autoRoutine() {
-        if (Config.Auto.SHOULD_PARK) {
+        if (Config.Auto.ROUTINE != Config.Auto.Routine.LEAVE) {
             return sequential(
                     follow(follower, leavePath()),
                     follow(follower, parkPath())
