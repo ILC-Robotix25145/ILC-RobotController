@@ -55,11 +55,11 @@ public class AutoComplex extends LinearOpMode {
 
                 loggedFollow("Hive", goToHivePath()),
                 startShooter(),
-                feedBalls(Config.Auto.SHOOT_TIME),
+                feedBalls(Config.Auto.SHOOT_DURATION_MS),
                 stopShooter(),
 
                 loggedFollow("Park", parkPath()),
-                waitMs(Config.Auto.SHOOT_TIME),
+                waitMs(Config.Auto.SHOOT_DURATION_MS),
 
                 follow(follower, returnToStart())
         );

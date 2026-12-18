@@ -205,9 +205,12 @@ public final class Config {
             SHOOT_LEAVE_SHOOT_PARK,
         }
 
-        public static boolean SHOULD_PARK = true;
-        public static double TOLERANCE_RPM = 500;
-        public static double SHOOT_TIME = 5000;
+        public static double RPM_TOLERANCE = 500;
+        public static double RPM_TIMEOUT_MS = 2000;
+        public static double FLOWER_DURATION_MS = 1500;
+        public static double SHOOT_DURATION_MS = 3000;
+
+        @Option
         public static Routine ROUTINE = Routine.LEAVE_PARK;
     }
 

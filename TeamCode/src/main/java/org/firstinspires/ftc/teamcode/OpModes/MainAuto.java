@@ -3,7 +3,6 @@ package org.firstinspires.ftc.teamcode.OpModes;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
-import static com.pedropathing.ivy.commands.Commands.waitUntil;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
@@ -136,24 +135,24 @@ public class MainAuto extends LinearOpMode {
 
                     return sequential(
                             startShooter(),
-                            feedBalls(3000),
+                            feedBalls(Config.Auto.SHOOT_DURATION_MS),
                             stopShooter(),
 
                             flowerOn(),
                             loggedFollow("Go To Flower", goToFlower),
-                            feedBalls(1500),
+                            feedBalls(Config.Auto.FLOWER_DURATION_MS),
 
                             loggedFollow("Go To Hive", goToHive),
                             startShooter(),
-                            feedBalls(3000),
+                            feedBalls(Config.Auto.SHOOT_DURATION_MS),
                             stopShooter(),
 
                             loggedFollow("Go To Flower 2", goToFlower2),
-                            feedBalls(1500),
+                            feedBalls(Config.Auto.FLOWER_DURATION_MS),
 
                             loggedFollow("Rotate in place", goRotateInPlace),
                             startShooter(),
-                            feedBalls(3000),
+                            feedBalls(Config.Auto.SHOOT_DURATION_MS),
                             stopShooter(),
 
                             flowerOff(),
@@ -186,33 +185,33 @@ public class MainAuto extends LinearOpMode {
                     );
                 }
                 case SHOOT_LEAVE_SHOOT_PARK: {
-                    final Pose path1 = poseFactory.of(30, 23, 90);
-                    final Pose path1Control1 = poseFactory.of(12, 85, 0);
-                    final Pose point2Start = poseFactory.of(30, 23, 90);
-                    final Pose point2 = poseFactory.of(18, 46, 180);
-                    final Pose point3Start = poseFactory.of(18, 46, 180);
-                    final Pose point3 = poseFactory.of(40, 115, 270);
-                    final Pose point4 = poseFactory.of(12, 115, 270);
+                    final Pose hive = poseFactory.of(30, 23, 90);
+                    final Pose hiveControl = poseFactory.of(12, 85, 0);
+                    final Pose flowerStart = poseFactory.of(30, 23, 90);
+                    final Pose flower = poseFactory.of(18, 46, 180);
+                    final Pose hive2Start = poseFactory.of(18, 46, 180);
+                    final Pose hive2 = poseFactory.of(40, 115, 270);
+                    final Pose park = poseFactory.of(12, 115, 270);
 
-                    final Path goToHive = Paths.curve(start, path1Control1, path1).linear(start, path1);
-                    final Path goToFlower = Paths.line(point2Start, point2).linear(point2Start, point2);
-                    final Path goToHive2 = Paths.line(point3Start, point3).linear(point3Start, point3);
-                    final Path goToPark = Paths.line(point3, point4).constant(point4);
+                    final Path goToHive = Paths.curve(start, hiveControl, hive).linear(start, hive);
+                    final Path goToFlower = Paths.line(flowerStart, flower).linear(flowerStart, flower);
+                    final Path goToHive2 = Paths.line(hive2Start, hive2).linear(hive2Start, hive2);
+                    final Path goToPark = Paths.line(hive2, park).constant(park);
 
                     return sequential(
                             flowerOn(),
                             loggedFollow("Go To Hive", goToHive),
 
                             startShooter(),
-                            feedBalls(3000),
+                            feedBalls(Config.Auto.SHOOT_DURATION_MS),
                             stopShooter(),
 
                             loggedFollow("Go To Flower", goToFlower),
-                            feedBalls(1500),
+                            feedBalls(Config.Auto.FLOWER_DURATION_MS),
 
                             loggedFollow("Go To Hive 2", goToHive2),
                             startShooter(),
-                            feedBalls(3000),
+                            feedBalls(Config.Auto.SHOOT_DURATION_MS),
                             stopShooter(),
 
                             flowerOff(),
@@ -269,7 +268,7 @@ public class MainAuto extends LinearOpMode {
                     turret.autoShoot(pose.x(), pose.y());
                 }),
                 instant(() -> logger.infoLine("Waiting for shooter...")),
-                waitUntil(() -> turret.isFlywheelAtSpeed(Config.Auto.TOLERANCE_RPM)),
+                waitMs(Config.Auto.RPM_TIMEOUT_MS).until(() -> turret.isFlywheelAtSpeed(Config.Auto.RPM_TOLERANCE)),
                 instant(() -> logger.info(
                         "Shooter ready! Actual: %.0f RPM | Target: %.0f RPM",
                         turret.getFlywheelRpm(),
