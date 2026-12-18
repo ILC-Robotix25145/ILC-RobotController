@@ -147,14 +147,6 @@ public class MainTeleOp extends CustomOpMode {
                     robot.turret.getFlywheelPower()
             );
 
-            logger.infoLine(
-                    "Flywheel 1 TPS: " + robot.turret.flywheelMotor1.getVelocity()
-            );
-
-            logger.infoLine(
-                    "Flywheel 2 TPS: " + robot.turret.flywheelMotor2.getVelocity()
-            );
-
             double rx = 0.0;
             double ry = 0.0;
             if (robot.pinpoint.isAvailable()) {
