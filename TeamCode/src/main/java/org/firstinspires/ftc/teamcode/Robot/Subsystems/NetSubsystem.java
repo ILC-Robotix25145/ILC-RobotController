@@ -50,7 +50,6 @@ public class NetSubsystem extends Subsystem {
         if (!isAvailable())
             return;
 
-
         position = Config.Net.NET_ON;
     }
 

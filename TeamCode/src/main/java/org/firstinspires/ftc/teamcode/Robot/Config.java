@@ -115,8 +115,8 @@ public final class Config {
 
         public static double FLYWHEEL_MAX_TPS = 2300.0;
 
-        public static double HOOD_CENTER = 0.65;
-        public static double HOOD_RANGE = 0.7;
+        public static double HOOD_CENTER = 0.75;
+        public static double HOOD_RANGE = 0.5;
 
         public static double[][] SHOOT_TABLE = {
                 {36.37, 52.14, 117.97, 0.510, 3300},
@@ -172,7 +172,7 @@ public final class Config {
         public static double SPEED_NORMAL = 1.0;
 
         public static double STEP_TURRET_ADJUSTMENT = 0.5;
-        public static double STEP_HOOD_ADJUSTMENT = 0.07;
+        public static double STEP_HOOD_ADJUSTMENT = 0.05;
         public static int STEP_RPM_ADJUSTMENT = 100;
 
         public static GamepadInput INPUT_TOGGLE_DRIVE_MODE = GamepadInput.Guide;
@@ -199,7 +199,7 @@ public final class Config {
     @Configurable
     public static final class Auto {
         public static boolean SHOULD_PARK = true;
-        public static double TOLERANCE_RPM = 40;
+        public static double TOLERANCE_RPM = 500;
         public static double SHOOT_TIME = 5000;
     }
 
