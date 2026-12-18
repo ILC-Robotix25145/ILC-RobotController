@@ -55,7 +55,7 @@ public class TurretSubsystem extends Subsystem {
 
         flywheelPower = computeFlywheelPower();
         flywheelMotor.setPower(flywheelPower);
-        rotationMotor.setPower(rotationSpeed);
+        rotationMotor.setPower(limitedRotationPower());
     }
 
     @Override
@@ -109,7 +109,7 @@ public class TurretSubsystem extends Subsystem {
     public final PIDController rotationPID = new PIDController(Config.Turret.ROT_KP, Config.Turret.ROT_KI, Config.Turret.ROT_KD);
 
     public int getRotationTicks() {
-        return rotationMotor.getCurrentPosition();
+        return -rotationMotor.getCurrentPosition();
     }
 
     public double getRotationSpeed() {
@@ -117,7 +117,7 @@ public class TurretSubsystem extends Subsystem {
     }
 
     public double getTurretAngle() {
-        return rotationMotor.getCurrentPosition() * 2.0 * Math.PI / Config.Turret.TURRET_TICKS_PER_REV;
+        return getRotationTicks() * 2.0 * Math.PI / Config.Turret.TURRET_TICKS_PER_REV;
     }
 
     public double getTurretAngleDeg() {
@@ -128,13 +128,15 @@ public class TurretSubsystem extends Subsystem {
         if (!isAvailable())
             return;
 
-        double currentAngle = getTurretAngle();
-        if (currentAngle >= MAX_ANGLE && value > 0)
-            value = 0;
-        if (currentAngle <= MIN_ANGLE && value < 0)
-            value = 0;
-
         rotationSpeed = Algebra.clamp(-1.0, 1.0, value);
+    }
+
+    private double limitedRotationPower() {
+        double angle = getTurretAngle();
+        double p = rotationSpeed;
+        if (angle >= MAX_ANGLE && p > 0) p = 0;
+        if (angle <= MIN_ANGLE && p < 0) p = 0;
+        return p;
     }
 
     // Flywheel

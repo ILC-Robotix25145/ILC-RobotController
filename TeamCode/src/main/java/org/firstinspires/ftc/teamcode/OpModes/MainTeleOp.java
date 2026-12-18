@@ -71,7 +71,7 @@ public class MainTeleOp extends CustomOpMode {
                     "Pinpoint: x=%.2f y=%.2f heading=%.2f distToTarget:%.2f",
                     robotX,
                     robotY,
-                    robot.pinpoint.getHeading(),
+                    robot.pinpoint.getHeadingDegrees(),
                     Algebra.distance(robotX, robotY, World.getTargetX(robotX), World.getTargetY(robotY))
             );
         }

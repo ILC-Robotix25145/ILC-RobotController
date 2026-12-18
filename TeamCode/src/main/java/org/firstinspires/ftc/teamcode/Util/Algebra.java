@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.Util;
 
+import org.firstinspires.ftc.teamcode.Robot.Config;
+
 public class Algebra {
     private Algebra() {}
 
@@ -19,5 +21,21 @@ public class Algebra {
         double dx = endX - startX;
         double dy = endY - startY;
         return Math.sqrt(dx * dx + dy * dy);
+    }
+
+    public static double[] mirrorX(double x, double y, double fieldHeight) {
+        return new double[]{x, fieldHeight - y};
+    }
+
+    public static double[] mirrorX(double x, double y) {
+        return mirrorX(x, y, Config.Dimensions.FIELD_SIZE);
+    }
+
+    public static double[] mirrorY(double x, double y, double fieldWidth) {
+        return new double[]{fieldWidth - x, y};
+    }
+
+    public static double[] mirrorY(double x, double y) {
+        return mirrorY(x, y, Config.Dimensions.FIELD_SIZE);
     }
 }
