@@ -32,7 +32,7 @@ public class MainAuto extends LinearOpMode {
     private IntakeSubsystem intake;
 
     private Follower follower;
-    private final PoseFactory poseFactory = PoseFactory.degrees();
+    private PoseFactory poseFactory = PoseFactory.degrees();
 
     private Pose start;
 
@@ -44,6 +44,10 @@ public class MainAuto extends LinearOpMode {
 
         logger = new Logger(telemetry);
         logger.infoLine("Initializing Auto");
+
+        if (Config.Match.ALLIANCE == Config.Match.Alliance.BLUE) {
+            poseFactory = poseFactory.mirrorAroundPoint(70.1, 70.1);
+        }
 
         turret = new TurretSubsystem(hardwareMap, logger);
         intake = new IntakeSubsystem(hardwareMap, logger);
