@@ -53,7 +53,12 @@ public class TurretSubsystem extends Subsystem {
         rotationPID.setPID(Config.Turret.ROT_KP, Config.Turret.ROT_KI, Config.Turret.ROT_KD);
         flywheelPID.setPID(Config.Turret.FLY_KP, Config.Turret.FLY_KI, Config.Turret.FLY_KD);
 
-        flywheelPower = computeFlywheelPower();
+        if (flywheelManualOverride) {
+            flywheelPID.reset();
+            flywheelPower = flywheelOverridePower;
+        } else {
+            flywheelPower = computeFlywheelPower();
+        }
         flywheelMotor.setPower(flywheelPower);
         rotationMotor.setPower(limitedRotationPower());
     }
@@ -62,6 +67,8 @@ public class TurretSubsystem extends Subsystem {
     public void onStop() {
         targetRpm = 0.0;
         flywheelPower = 0.0;
+        flywheelManualOverride = false;
+        flywheelOverridePower = 0.0;
         rotationSpeed = 0.0;
         flywheelMotor.setPower(0.0);
         rotationMotor.setPower(0.0);
@@ -146,6 +153,21 @@ public class TurretSubsystem extends Subsystem {
 
     private double targetRpm = 0.0;
     private double flywheelPower = 0.0;
+    private boolean flywheelManualOverride = false;
+    private double flywheelOverridePower = 0.0;
+
+    public void setFlywheelOverridePower(double power) {
+        if (!isAvailable())
+            return;
+
+        flywheelManualOverride = true;
+        flywheelOverridePower = Algebra.clamp(-1.0, 1.0, power);
+    }
+
+    public void clearFlywheelOverride() {
+        flywheelManualOverride = false;
+        flywheelOverridePower = 0.0;
+    }
 
     // Viteza absoluta in ticks/s
     public double getFlywheelVelocity() {
