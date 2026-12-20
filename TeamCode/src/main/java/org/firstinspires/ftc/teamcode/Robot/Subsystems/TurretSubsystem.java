@@ -194,7 +194,7 @@ public class TurretSubsystem extends Subsystem {
     }
 
     // Hood
-    private double hoodPosition = Config.Turret.HOOD_CENTER;
+    private double hoodPosition = Config.Turret.HOOD_INIT;
 
     public double getHoodPosition() {
         return hoodPosition;
@@ -205,8 +205,8 @@ public class TurretSubsystem extends Subsystem {
             return;
 
         hoodPosition = Algebra.clamp(
-                Config.Turret.HOOD_CENTER - Config.Turret.HOOD_RANGE / 2.0,
-                Config.Turret.HOOD_CENTER + Config.Turret.HOOD_RANGE / 2.0,
+                Config.Turret.HOOD_MIN,
+                Config.Turret.HOOD_MAX,
                 pos);
         hoodServo.setPosition(hoodPosition);
     }

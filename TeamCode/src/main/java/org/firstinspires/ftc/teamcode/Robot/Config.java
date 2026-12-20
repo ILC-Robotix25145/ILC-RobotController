@@ -115,8 +115,9 @@ public final class Config {
 
         public static double FLYWHEEL_MAX_TPS = 2300.0;
 
-        public static double HOOD_CENTER = 0.75;
-        public static double HOOD_RANGE = 0.5;
+        public static double HOOD_MIN = 0.0;
+        public static double HOOD_MAX = 0.7;
+        public static double HOOD_INIT = 0.3;
 
         public static double[][] SHOOT_TABLE = {
                 {36.37, 52.14, 117.97, 0.510, 3300},
@@ -172,7 +173,7 @@ public final class Config {
         public static double SPEED_NORMAL = 1.0;
 
         public static double STEP_TURRET_ADJUSTMENT = 0.5;
-        public static double STEP_HOOD_ADJUSTMENT = 0.05;
+        public static double STEP_HOOD_ADJUSTMENT = 5.0 / 350.0; // ~5° on Axon MAX MK2 (500-2500 us)
         public static int STEP_RPM_ADJUSTMENT = 100;
 
         public static double READY_RPM_TOLERANCE = 150.0;
