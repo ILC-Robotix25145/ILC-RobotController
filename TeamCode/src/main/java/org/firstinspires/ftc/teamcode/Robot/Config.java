@@ -175,6 +175,9 @@ public final class Config {
         public static double STEP_HOOD_ADJUSTMENT = 0.05;
         public static int STEP_RPM_ADJUSTMENT = 100;
 
+        public static double READY_RPM_TOLERANCE = 150.0;
+        public static double READY_ANGLE_TOLERANCE_DEG = 5.0;
+
         public static GamepadInput INPUT_TOGGLE_DRIVE_MODE = GamepadInput.Guide;
         public static GamepadInput INPUT_TOGGLE_SLOW = GamepadInput.X;
         public static GamepadInput INPUT_X_STICK = GamepadInput.LeftStickX;

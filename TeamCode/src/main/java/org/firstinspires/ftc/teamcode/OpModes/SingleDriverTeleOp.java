@@ -1,5 +1,8 @@
 package org.firstinspires.ftc.teamcode.OpModes;
 
+import static org.firstinspires.ftc.teamcode.Robot.Config.TeleOp.READY_ANGLE_TOLERANCE_DEG;
+import static org.firstinspires.ftc.teamcode.Robot.Config.TeleOp.READY_RPM_TOLERANCE;
+
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Robot.Config;
@@ -13,8 +16,6 @@ public class SingleDriverTeleOp extends CustomOpMode {
     static final double SPEED_SLOW = 0.8;
     static final long RPM_HOLD_DELAY_MS = 300;
     static final double RPM_HOLD_RATE = 1000.0;
-    static final double READY_RPM_TOLERANCE = 150.0;
-    static final double READY_ANGLE_TOLERANCE_DEG = 5.0;
     static final int READY_RUMBLE_MS = 200;
     boolean slow = false;
 
