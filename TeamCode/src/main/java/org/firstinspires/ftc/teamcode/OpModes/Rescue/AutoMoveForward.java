@@ -25,9 +25,7 @@ public class AutoMoveForward extends LinearOpMode {
         frontRight.setDirection(DcMotor.Direction.FORWARD);
         backRight.setDirection(DcMotor.Direction.FORWARD);
 
-        DcMotor[] motors = {
-                frontLeft, backLeft, frontRight, backRight
-        };
+        DcMotor[] motors = { frontLeft, backLeft, frontRight, backRight };
 
         for (DcMotor motor : motors) {
             motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
