@@ -15,7 +15,6 @@ public class AutoMoveForward extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-
         frontLeft = hardwareMap.get(DcMotor.class, "frontLeft");
         backLeft = hardwareMap.get(DcMotor.class, "backLeft");
         frontRight = hardwareMap.get(DcMotor.class, "frontRight");
@@ -37,7 +36,6 @@ public class AutoMoveForward extends LinearOpMode {
         }
 
         while (!isStarted() && !isStopRequested()) {
-
             telemetry.addLine("TIMED FORWARD AUTO");
             telemetry.addData("Drive Power", "%.2f", DRIVE_POWER);
             telemetry.addData("Drive Time", "%.2f seconds", DRIVE_TIME);
@@ -63,11 +61,8 @@ public class AutoMoveForward extends LinearOpMode {
 
         long startTime = System.currentTimeMillis();
 
-        while (opModeIsActive() &&
-                System.currentTimeMillis() - startTime < duration) {
-
-            double elapsed =
-                    (System.currentTimeMillis() - startTime) / 1000.0;
+        while (opModeIsActive() && System.currentTimeMillis() - startTime < duration) {
+            double elapsed = (System.currentTimeMillis() - startTime) / 1000.0;
 
             telemetry.addData("Power", "%.2f", power);
             telemetry.addData("Elapsed", "%.2f s", elapsed);
