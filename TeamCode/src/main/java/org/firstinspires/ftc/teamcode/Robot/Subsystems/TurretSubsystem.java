@@ -252,27 +252,44 @@ public class TurretSubsystem extends Subsystem {
         }
     }
 
-    private ShootParam getShootParam(double distance) {
-        double[][] table = Config.Turret.SHOOT_TABLE;
-        int n = table.length;
-        double minDist = table[0][0];
-        double maxDist = table[n - 1][0];
-        double clampedDist = Algebra.clamp(minDist, maxDist, distance);
+    private double[][] cachedShootTable = null;
+    private PolynomialFitter cachedHoodFit = null;
+    private PolynomialFitter cachedRpmFit = null;
+    private double cachedMinDist = 0.0;
+    private double cachedMaxDist = 0.0;
 
+    private void ensureShootFits(double[][] table) {
+        if (cachedShootTable == table && cachedHoodFit != null && cachedRpmFit != null) {
+            return;
+        }
+        int n = table.length;
         double[] dists = new double[n];
         double[] hoods = new double[n];
         double[] rpms = new double[n];
+        double minDist = table[0][0];
+        double maxDist = table[0][0];
         for (int i = 0; i < n; i++) {
             dists[i] = table[i][0];
             hoods[i] = table[i][3];
             rpms[i] = table[i][4];
+            if (dists[i] < minDist) minDist = dists[i];
+            if (dists[i] > maxDist) maxDist = dists[i];
         }
 
-        PolynomialFitter hoodFit = new PolynomialFitter(dists, hoods, 3);
-        PolynomialFitter rpmFit = new PolynomialFitter(dists, rpms, 3);
+        cachedShootTable = table;
+        cachedMinDist = minDist;
+        cachedMaxDist = maxDist;
+        cachedHoodFit = new PolynomialFitter(dists, hoods, 3);
+        cachedRpmFit = new PolynomialFitter(dists, rpms, 3);
+    }
 
-        double hood = hoodFit.evaluate(clampedDist);
-        double rpm = rpmFit.evaluate(clampedDist);
+    private ShootParam getShootParam(double distance) {
+        double[][] table = Config.Turret.SHOOT_TABLE;
+        ensureShootFits(table);
+
+        double clampedDist = Algebra.clamp(cachedMinDist, cachedMaxDist, distance);
+        double hood = cachedHoodFit.evaluate(clampedDist);
+        double rpm = cachedRpmFit.evaluate(clampedDist);
         return new ShootParam(clampedDist, 0.0, 0.0, hood, rpm);
     }
 }

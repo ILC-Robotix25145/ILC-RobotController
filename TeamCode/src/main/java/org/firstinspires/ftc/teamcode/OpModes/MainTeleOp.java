@@ -91,7 +91,7 @@ public class MainTeleOp extends CustomOpMode {
             lastAimMode = aimMode.get();
 
             double turretDir = -1 * gm2.getStickPos(Config.TeleOp.AIM_STICK_INPUT);
-            int hoodDir = gm2.getDirectionPressed(Config.TeleOp.INPUT_AIM_HOOD_UP, Config.TeleOp.INPUT_AIM_HOOD_DOWN);
+            int hoodDir = gm2.getDirectionJustPressed(Config.TeleOp.INPUT_AIM_HOOD_UP, Config.TeleOp.INPUT_AIM_HOOD_DOWN);
             int rpmDir = gm2.getDirectionJustPressed(Config.TeleOp.INPUT_AIM_INC_RPM, Config.TeleOp.INPUT_AIM_DEC_RPM);
             switch (aimMode.get()) {
                 case MANUAL: {
