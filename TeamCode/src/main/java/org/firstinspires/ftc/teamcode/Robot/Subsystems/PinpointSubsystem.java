@@ -20,7 +20,7 @@ public class PinpointSubsystem extends Subsystem {
     @Override
     public void onInit() {
         pinpoint.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
-        pinpoint.setOffsets(1.1396607076089214, 2.3961534274844674, DistanceUnit.INCH);
+        pinpoint.setOffsets(1.975608585387703, -7.135438693789986, DistanceUnit.INCH);
         pinpoint.resetPosAndIMU();
 
         try { Thread.sleep(300); } catch (InterruptedException ignored) { } // IMU recalibration
