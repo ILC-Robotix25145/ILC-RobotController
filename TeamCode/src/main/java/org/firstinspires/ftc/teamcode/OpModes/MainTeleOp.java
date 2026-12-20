@@ -18,7 +18,7 @@ public class MainTeleOp extends CustomOpMode {
     double headingOffset = 0.0;
 
     enum AimMode { MANUAL, AUTO_AIM, AUTO_SHOOT }
-    EnumCycler<AimMode> aimMode = new EnumCycler<>(AimMode.class, AimMode.AUTO_AIM);
+    EnumCycler<AimMode> aimMode = new EnumCycler<>(AimMode.class, AimMode.MANUAL);
     AimMode lastAimMode = AimMode.MANUAL;
 
     private final ShootLookupRecorder shootLookupRecorder = new ShootLookupRecorder();
@@ -91,7 +91,7 @@ public class MainTeleOp extends CustomOpMode {
             lastAimMode = aimMode.get();
 
             double turretDir = -1 * gm2.getStickPos(Config.TeleOp.AIM_STICK_INPUT);
-            int hoodDir = gm2.getDirectionJustPressed(Config.TeleOp.INPUT_AIM_HOOD_UP, Config.TeleOp.INPUT_AIM_HOOD_DOWN);
+            int hoodDir = gm2.getDirectionPressed(Config.TeleOp.INPUT_AIM_HOOD_UP, Config.TeleOp.INPUT_AIM_HOOD_DOWN);
             int rpmDir = gm2.getDirectionJustPressed(Config.TeleOp.INPUT_AIM_INC_RPM, Config.TeleOp.INPUT_AIM_DEC_RPM);
             switch (aimMode.get()) {
                 case MANUAL: {
@@ -100,6 +100,13 @@ public class MainTeleOp extends CustomOpMode {
                     robot.turret.setRotationSpeed(turretDir * Config.TeleOp.STEP_TURRET_ADJUSTMENT);
                     robot.turret.adjustHood(hoodDir * Config.TeleOp.STEP_HOOD_ADJUSTMENT);
                     robot.turret.adjustRpm(rpmDir * Config.TeleOp.STEP_RPM_ADJUSTMENT);
+
+                    if (gm2.isJustPressed(Config.TeleOp.INPUT_TOGGLE_FLYWHEEL)) {
+                        if (robot.turret.getFlywheelPower() == 0)
+                            robot.turret.setFlywheelRPM(Config.TeleOp.FLYWHEEL_RPM);
+                        else
+                            robot.turret.setFlywheelRPM(0);
+                    }
 
                     break;
                 }
@@ -112,6 +119,12 @@ public class MainTeleOp extends CustomOpMode {
 
                     robot.turret.adjustHood(hoodDir * Config.TeleOp.STEP_HOOD_ADJUSTMENT);
                     robot.turret.adjustRpm(rpmDir * Config.TeleOp.STEP_RPM_ADJUSTMENT);
+                    if (gm2.isJustPressed(Config.TeleOp.INPUT_TOGGLE_FLYWHEEL)) {
+                        if (robot.turret.getFlywheelPower() == 0)
+                            robot.turret.setFlywheelRPM(Config.TeleOp.FLYWHEEL_RPM);
+                        else
+                            robot.turret.setFlywheelRPM(0);
+                    }
 
                     break;
                 }

@@ -198,6 +198,10 @@ public final class Config {
         public static GamepadInput INPUT_INTAKE_IN = GamepadInput.RightTrigger;
         public static GamepadInput INPUT_INTAKE_OUT = GamepadInput.LeftTrigger;
         public static GamepadInput INPUT_TOGGLE_FLOWER_INTAKE = GamepadInput.Y;
+
+        public static GamepadInput INPUT_TOGGLE_FLYWHEEL = GamepadInput.A;
+
+        public static double FLYWHEEL_RPM = 4000;
     }
 
     @Configurable

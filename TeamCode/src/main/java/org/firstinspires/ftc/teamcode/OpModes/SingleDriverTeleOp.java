@@ -121,6 +121,12 @@ public class SingleDriverTeleOp extends CustomOpMode {
                     } else if (rpmDirHeld != 0 && (nowNs - rpmHoldStartNs) >= RPM_HOLD_DELAY_MS * 1_000_000L) {
                         robot.turret.adjustRpm(rpmDirHeld * RPM_HOLD_RATE * dt);
                     }
+                    if (gm2.isJustPressed(Config.TeleOp.INPUT_TOGGLE_FLYWHEEL)) {
+                        if (robot.turret.getFlywheelPower() == 0)
+                            robot.turret.setFlywheelRPM(Config.TeleOp.FLYWHEEL_RPM);
+                        else
+                            robot.turret.setFlywheelRPM(0);
+                    }
                     break;
                 }
                 case AUTO_SHOOT: {
