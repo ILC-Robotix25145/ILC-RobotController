@@ -33,20 +33,24 @@ public class MainAuto extends LinearOpMode {
     private Follower follower;
     private PoseFactory poseFactory = PoseFactory.degrees();
 
+    private static final double MIRROR_CENTER = 70.1; // measured interior field center (not 72.0)
+
     private Pose start;
+    private double rawStartX;
 
     @Override
     public void runOpMode() {
         World.clearEndPose();
         Scheduler.reset();
-        buildPoses();
 
         logger = new Logger(telemetry);
         logger.infoLine("Initializing Auto");
 
         if (Config.Match.ALLIANCE == Config.Match.Alliance.BLUE) {
-            poseFactory = poseFactory.mirrorAroundPoint(70.1, 70.1);
+            poseFactory = poseFactory.mirrorAroundPoint(MIRROR_CENTER, MIRROR_CENTER);
         }
+
+        buildPoses();
 
         turret = new TurretSubsystem(hardwareMap, logger);
         intake = new IntakeSubsystem(hardwareMap, logger);
@@ -89,14 +93,25 @@ public class MainAuto extends LinearOpMode {
     }
 
     private void buildPoses() {
-        start = poseFactory.of(World.getStartX(), World.getStartY(), World.getStartHeadingDeg());
+        boolean close = Config.Match.START_POSITION == Config.Match.StartPosition.CLOSE;
+        rawStartX = close ? Config.Match.START_X_RED_CLOSE : Config.Match.START_X_RED_FAR;
+        double redStartY = close ? Config.Match.START_Y_RED_CLOSE : Config.Match.START_Y_RED_FAR;
+        double redStartHeadingDeg = close ? 90.0 : -90.0;
+
+        start = poseFactory.of(rawStartX, redStartY, redStartHeadingDeg);
+
+        if (!Double.isNaN(Config.Match.OVERRIDE_START_X) || !Double.isNaN(Config.Match.OVERRIDE_START_Y)) {
+            double x = !Double.isNaN(Config.Match.OVERRIDE_START_X) ? Config.Match.OVERRIDE_START_X : start.x();
+            double y = !Double.isNaN(Config.Match.OVERRIDE_START_Y) ? Config.Match.OVERRIDE_START_Y : start.y();
+            start = new Pose(x, y, start.heading());
+        }
     }
 
     public Command getRoutine() {
         if (Config.Match.START_POSITION == Config.Match.StartPosition.CLOSE) {
             switch (Config.Auto.ROUTINE) {
                 case LEAVE: {
-                    final Pose end = poseFactory.of(start.x(), 30, 90);
+                    final Pose end = poseFactory.of(rawStartX, 30, 90);
                     final Path path = Paths.line(start, end).constant(end);
                     return loggedFollow("Leave", path);
                 }
@@ -163,7 +178,7 @@ public class MainAuto extends LinearOpMode {
         } else {
             switch (Config.Auto.ROUTINE) {
                 case LEAVE: {
-                    final Pose end = poseFactory.of(start.x(), 112, -90);
+                    final Pose end = poseFactory.of(rawStartX, 112, -90);
                     final Path path = Paths.line(start, end).constant(end);
                     return loggedFollow("Leave", path);
                 }
